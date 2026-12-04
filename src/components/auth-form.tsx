@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { FormEvent, useEffect, useState } from "react";
 import { useLanguage } from "@/components/language-provider";
 import { AppearanceControls } from "@/components/appearance-controls";
+import { FloralMark } from "@/components/floral-mark";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { translateError } from "@/lib/i18n";
 import { readWorkspace, writeWorkspace } from "@/lib/workspace";
@@ -187,8 +188,7 @@ export function AuthForm({
                     <AppearanceControls />
                 </div>
                 <Link href="/" className="brand auth-brand">
-                    <span className="brand-mark">
-                        <Sparkles size={17} />
+                    <span className="brand-mark"><FloralMark />
                     </span>
                     <span translate="no" className="brand-name">
                         Floral<span>AI</span>

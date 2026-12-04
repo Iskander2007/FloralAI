@@ -2,7 +2,6 @@
 
 import {
     Activity,
-    ArrowDownToLine,
     ArrowRight,
     ArrowUpRight,
     BadgeCheck,
@@ -18,13 +17,10 @@ import {
     LayoutDashboard,
     LogOut,
     MessageCircle,
-    MessageSquare,
     Plus,
-    Search,
     Send,
     Settings,
     Sparkles,
-    Users,
     X,
 } from "lucide-react";
 import Link from "next/link";
@@ -32,6 +28,7 @@ import { useRouter } from "next/navigation";
 import { FormEvent, useState, useSyncExternalStore } from "react";
 import { useLanguage } from "@/components/language-provider";
 import { AppearanceControls } from "@/components/appearance-controls";
+import { FloralMark } from "@/components/floral-mark";
 import {
     clearWorkspace,
     DemoWorkspace,
@@ -45,6 +42,7 @@ import { TelegramChannel } from "@/components/telegram-channel";
 import { WhatsAppChannel } from "@/components/whatsapp-channel";
 import { BusinessProfileEditor } from "@/components/business-profile-editor";
 import { SalesOrders } from "@/components/sales-orders";
+import { BusinessActivity } from "@/components/business-activity";
 import { SubscriptionBilling } from "@/components/subscription-billing";
 import { SubscriptionAccessBanner } from "@/components/subscription-access-banner";
 import { emptySalesState, type SalesState } from "@/lib/sales-assistant";
@@ -55,7 +53,6 @@ import "../business-tools.css";
 type View =
     | "overview"
     | "assistant"
-    | "conversations"
     | "orders"
     | "knowledge"
     | "catalog"
@@ -76,12 +73,6 @@ const navigation: {
             group: "WORKSPACE",
         },
         { id: "assistant", label: "AI assistant", icon: Bot, group: "WORKSPACE" },
-        {
-            id: "conversations",
-            label: "Conversations",
-            icon: MessageSquare,
-            group: "WORKSPACE",
-        },
         { id: "orders", label: "Заявки", icon: CalendarDays, group: "WORKSPACE" },
         { id: "catalog", label: "Product catalog", icon: Flower2, group: "BUILD" },
         {
@@ -244,40 +235,6 @@ function TestChat({ workspace }: { workspace: DemoWorkspace }) {
     );
 }
 
-function EmptyState({
-    icon: Icon = MessageCircle,
-    title,
-    copy,
-    action,
-    onAction,
-}: {
-    icon?: typeof MessageCircle;
-    title: string;
-    copy: string;
-    action?: string;
-    onAction?: () => void;
-}) {
-    const { t } = useLanguage();
-    return (
-        <div className="empty-state">
-            <span className="empty-icon">
-                <Icon size={19} />
-            </span>
-            <h3>{t(title)}</h3>
-            <p>{t(copy)}</p>
-            {action && (
-                <button
-                    className="button button-outline"
-                    type="button"
-                    onClick={onAction}
-                >
-                    {t(action)} <ArrowRight size={14} />
-                </button>
-            )}
-        </div>
-    );
-}
-
 export default function DashboardPage() {
     const router = useRouter();
     const { t } = useLanguage();
@@ -361,8 +318,7 @@ export default function DashboardPage() {
             <aside className={`dashboard-sidebar ${mobileNav ? "sidebar-open" : ""}`}>
                 <div className="sidebar-brand-row">
                     <Link href="/" className="brand">
-                        <span className="brand-mark">
-                            <Sparkles size={16} />
+                        <span className="brand-mark"><FloralMark />
                         </span>
                         <span translate="no" className="brand-name">
                             Floral<span>AI</span>
@@ -402,7 +358,6 @@ export default function DashboardPage() {
                                     >
                                         <Icon size={16} />
                                         <span>{t(label)}</span>
-                                        {id === "conversations" && <i className="nav-count">0</i>}
                                     </button>
                                 ))}
                         </div>
@@ -462,13 +417,13 @@ export default function DashboardPage() {
                         <span className="preview-pill">
                             <i /> Рабочий кабинет
                         </span>
-                        <button
+                        <Link
                             className="topbar-help"
-                            type="button"
-                            title={t("Help center coming soon")}
+                            href="/#faq"
+                            aria-label={t("FAQ")}
                         >
                             <CircleHelp size={17} />
-                        </button>
+                        </Link>
                         <span className="user-avatar top-avatar">
                             {workspace.email.slice(0, 1).toUpperCase()}
                         </span>
@@ -567,85 +522,8 @@ export default function DashboardPage() {
                                             </button>
                                         </div>
                                     </div>
-                                    <div className="metrics-grid">
-                                        {[
-                                            {
-                                                label: "Conversations",
-                                                value: "0",
-                                                icon: MessageSquare,
-                                            },
-                                            { label: "Leads captured", value: "0", icon: Users },
-                                            { label: "Appointments", value: "0", icon: CalendarDays },
-                                            { label: "Resolved by AI", value: "—", icon: Activity },
-                                        ].map(({ label, value, icon: Icon }) => (
-                                            <article className="metric-card" key={label}>
-                                                <div>
-                                                    <span>{t(label)}</span>
-                                                    <Icon size={16} />
-                                                </div>
-                                                <strong>{value}</strong>
-                                                <small>{t("Starts once your assistant is connected")}</small>
-                                            </article>
-                                        ))}
-                                    </div>
-                                    <section className="dashboard-panel overview-chart">
-                                        <div className="panel-heading">
-                                            <div>
-                                                <h2>{t("Conversations")}</h2>
-                                                <p>{t("Customer conversations over time")}</p>
-                                            </div>
-                                            <button type="button" className="select-period">
-                                                {t("Last 7 days")} <ChevronDown size={13} />
-                                            </button>
-                                        </div>
-                                        <div className="empty-chart">
-                                            <div className="chart-grid">
-                                                <span>40</span>
-                                                <span>30</span>
-                                                <span>20</span>
-                                                <span>10</span>
-                                                <span>0</span>
-                                            </div>
-                                            <div className="chart-empty-copy">
-                                                <span className="chart-icon">
-                                                    <Activity size={18} />
-                                                </span>
-                                                <b>{t("Your chart starts with your first conversation.")}</b>
-                                                <small>Статистика пока не подключена. Заявки доступны в разделе «Заявки».</small>
-                                            </div>
-                                            <div className="chart-days">
-                                                <span>{t("MON")}</span>
-                                                <span>{t("TUE")}</span>
-                                                <span>{t("WED")}</span>
-                                                <span>{t("THU")}</span>
-                                                <span>{t("FRI")}</span>
-                                                <span>{t("SAT")}</span>
-                                                <span>{t("SUN")}</span>
-                                            </div>
-                                        </div>
-                                    </section>
+                                    <BusinessActivity compact />
                                     <div className="dashboard-two-col">
-                                        <section className="dashboard-panel">
-                                            <div className="panel-heading">
-                                                <div>
-                                                    <h2>{t("Recent conversations")}</h2>
-                                                    <p>{t("Latest messages from your channels")}</p>
-                                                </div>
-                                                <button
-                                                    type="button"
-                                                    onClick={() => selectView("conversations")}
-                                                    className="panel-link"
-                                                >
-                                                    {t("View all")} <ArrowRight size={13} />
-                                                </button>
-                                            </div>
-                                            <EmptyState
-                                                title="No conversations yet"
-                                                copy="Once your AI starts talking with customers, conversations will show up here."
-                                                action="Test your AI"
-                                                onAction={() => selectView("assistant")}
-                                            />
-                                        </section>
                                         <section className="dashboard-panel">
                                             <div className="panel-heading">
                                                 <div>
@@ -671,8 +549,8 @@ export default function DashboardPage() {
                                                         view: "integrations" as View,
                                                     },
                                                     {
-                                                        icon: Users,
-                                                        label: "Invite your team",
+                                                        icon: Settings,
+                                                        label: "Settings",
                                                         view: "settings" as View,
                                                     },
                                                 ].map(({ icon: Icon, label, view: target }) => (
@@ -750,46 +628,6 @@ export default function DashboardPage() {
                                 </>
                             )}
 
-                            {view === "conversations" && (
-                                <>
-                                    <div className="dashboard-page-heading">
-                                        <div>
-                                            <div className="eyebrow">{t("CUSTOMER MESSAGES")}</div>
-                                            <h1>{t("Conversations")}</h1>
-                                            <p>
-                                                {t("Every conversation in one place, with a human handoff when it matters.")}
-                                            </p>
-                                        </div>
-                                        <button
-                                            className="button button-outline"
-                                            type="button"
-                                            disabled
-                                        >
-                                            <Search size={14} /> {t("Search")}
-                                        </button>
-                                    </div>
-                                    <div className="dashboard-panel list-panel">
-                                        <div className="conversation-filters">
-                                            <button className="filter-active" type="button">
-                                                {t("All")} <span>0</span>
-                                            </button>
-                                            <button type="button">
-                                                {t("Needs attention")} <span>0</span>
-                                            </button>
-                                            <button type="button">
-                                                {t("Resolved")} <span>0</span>
-                                            </button>
-                                        </div>
-                                        <EmptyState
-                                            title="No conversations yet"
-                                            copy="When customers message your assistant, the conversation and handoff status will appear here."
-                                            action="Test your AI"
-                                            onAction={() => selectView("assistant")}
-                                        />
-                                    </div>
-                                </>
-                            )}
-
                             {view === "knowledge" && (
                                 <>
                                     <div className="dashboard-page-heading">
@@ -799,14 +637,6 @@ export default function DashboardPage() {
                                             <p>{t("Answers come from information you choose to share.")}</p>
                                         </div>
                                         <div className="heading-actions">
-                                            <button
-                                                type="button"
-                                                className="button button-outline"
-                                                disabled
-                                                title={t("Document upload is not configured")}
-                                            >
-                                                <ArrowDownToLine size={14} /> {t("Upload document")}
-                                            </button>
                                             <button
                                                 type="button"
                                                 className="button button-blue"
@@ -913,48 +743,7 @@ export default function DashboardPage() {
 
                             {view === "catalog" && <ProductCatalog />}
 
-                            {view === "analytics" && (
-                                <>
-                                    <div className="dashboard-page-heading">
-                                        <div>
-                                            <div className="eyebrow">{t("A CLEARER PICTURE")}</div>
-                                            <h1>{t("Analytics")}</h1>
-                                            <p>
-                                                {t("Track the conversations that help your business grow.")}
-                                            </p>
-                                        </div>
-                                        <button className="select-period" type="button" disabled>
-                                            {t("Last 30 days")} <ChevronDown size={13} />
-                                        </button>
-                                    </div>
-                                    <div className="metrics-grid">
-                                        {[
-                                            { label: "Conversations", value: "0" },
-                                            { label: "Leads", value: "0" },
-                                            { label: "Conversion rate", value: "—" },
-                                            { label: "Avg. response", value: "—" },
-                                        ].map((item) => (
-                                            <article className="metric-card" key={item.label}>
-                                                <div>
-                                                    <span>{item.label}</span>
-                                                    <Activity size={15} />
-                                                </div>
-                                                <strong>{item.value}</strong>
-                                                <small>{t("Available when a channel is connected")}</small>
-                                            </article>
-                                        ))}
-                                    </div>
-                                    <div className="dashboard-panel analytics-empty">
-                                        <EmptyState
-                                            icon={Activity}
-                                            title="Your analytics start with a real conversation"
-                                            copy="We don’t fill this view with sample numbers. Connect a channel when you’re ready to see your business activity."
-                                            action="Explore channels"
-                                            onAction={() => selectView("integrations")}
-                                        />
-                                    </div>
-                                </>
-                            )}
+                            {view === "analytics" && <BusinessActivity />}
 
                             {view === "integrations" && (
                                 <>
@@ -970,61 +759,6 @@ export default function DashboardPage() {
                                         </div>
                                     </div>
                                     <WhatsAppChannel />
-                                    <div className="channel-cards">
-                                        {[
-                                            {
-                                                name: "Website chat",
-                                                detail: t("Embed a small chat on your website"),
-                                                icon: Globe2,
-                                                state: "AVAILABLE TO PREVIEW",
-                                            },
-                                            {
-                                                name: "Instagram",
-                                                detail: t("Reply to Instagram direct messages"),
-                                                icon: MessageCircle,
-                                                state: "COMING SOON",
-                                            },
-                                            {
-                                                name: "Facebook",
-                                                detail: t("Respond to messages from your page"),
-                                                icon: MessageCircle,
-                                                state: "COMING SOON",
-                                            },
-                                            {
-                                                name: "Kaspi Pay",
-                                                detail: t("Payment connection for Kazakhstan"),
-                                                icon: CreditCard,
-                                                state: "PLANNED",
-                                            },
-                                        ].map(({ name, detail, icon: Icon, state }) => (
-                                            <article className="channel-card" key={name}>
-                                                <span className="channel-card-icon">
-                                                    <Icon size={18} />
-                                                </span>
-                                                <div>
-                                                    <b>{name}</b>
-                                                    <p>{detail}</p>
-                                                </div>
-                                                <span
-                                                    className={`channel-state ${state === "AVAILABLE TO PREVIEW" ? "channel-available" : ""}`}
-                                                >
-                                                    {t(state)}
-                                                </span>
-                                                <button
-                                                    type="button"
-                                                    className="channel-connect"
-                                                    disabled={state !== "AVAILABLE TO PREVIEW"}
-                                                    onClick={() =>
-                                                        setNotice(
-                                                            "Виджет доступен для предпросмотра. Встраивание на другие сайты пока не подключено.",
-                                                        )
-                                                    }
-                                                >
-                                                    {state === "AVAILABLE TO PREVIEW" ? t("Set up") : ""}
-                                                </button>
-                                            </article>
-                                        ))}
-                                    </div>
                                     <TelegramChannel
                                         businessName={business?.name ?? ""}
                                     />
@@ -1054,27 +788,6 @@ export default function DashboardPage() {
                                             setNotice("Профиль бизнеса сохранён в аккаунте.");
                                         }}
                                     />
-                                    <section className="dashboard-panel settings-panel">
-                                        <div className="panel-heading">
-                                            <div>
-                                                <h2>{t("Team access")}</h2>
-                                                <p>{t("Invite a teammate to help with conversations.")}</p>
-                                            </div>
-                                            <button
-                                                type="button"
-                                                className="button button-outline"
-                                                disabled
-                                                title={t("Team invitations are not configured")}
-                                            >
-                                                <Plus size={14} /> {t("Invite member")}
-                                            </button>
-                                        </div>
-                                        <EmptyState
-                                            icon={Users}
-                                            title="Just you for now"
-                                            copy="Приглашения сотрудников пока недоступны."
-                                        />
-                                    </section>
                                 </>
                             )}
 

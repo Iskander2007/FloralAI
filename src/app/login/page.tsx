@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { AuthForm } from "@/components/auth-form";
 import { defaultLocale, translate } from "@/lib/i18n";
 
-export const metadata: Metadata = { title: translate(defaultLocale, "Log in to FloralAI") };
+export const metadata: Metadata = { title: translate(defaultLocale, "Log in to FloralAI"), robots: { index: false, follow: true } };
 
 export default async function LoginPage({
     searchParams,

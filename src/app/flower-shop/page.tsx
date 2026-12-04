@@ -2,7 +2,7 @@
 
 import { ArrowLeft, ArrowRight, Flower2, RotateCcw, Send, Sparkles } from "lucide-react";
 import Link from "next/link";
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/components/language-provider";
 import { AppearanceControls } from "@/components/appearance-controls";
 import { fetchWithTimeout } from "@/lib/fetch-with-timeout";
@@ -31,6 +31,11 @@ export default function FlowerShopPage() {
     const [idempotencyKey, setIdempotencyKey] = useState("");
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState("");
+    const transcript = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        if (transcript.current) transcript.current.scrollTop = transcript.current.scrollHeight;
+    }, [messages, busy]);
 
     async function send(event?: FormEvent, suggestedMessage?: string) {
         event?.preventDefault();
@@ -48,7 +53,7 @@ export default function FlowerShopPage() {
             const response = await fetchWithTimeout("/api/flower-assistant", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ message, step, draft, idempotencyKey: key, locale }),
+                body: JSON.stringify({ message, step, draft, idempotencyKey: key, locale, preview: true }),
             });
             const result = (await response.json()) as {
                 reply?: string;
@@ -97,7 +102,7 @@ export default function FlowerShopPage() {
                     <div className="flower-kicker"><Sparkles size={14} /> {t("FLOWER SHOP ASSISTANT")}</div>
                     <h1>{t("From the first question")}<br />{t("to a bouquet order.")}</h1>
                     <p>
-                        {t("The assistant will ask about the occasion, budget, bouquet, date, address and payment method, then show a summary before submitting your order.")}
+                        {t("Try selecting a bouquet and reviewing delivery details with sample contacts. This demo does not send an order to a shop.")}
                     </p>
                     <div className="flower-catalog">
                         <h2>{t("Sample catalog")}</h2>
@@ -139,7 +144,7 @@ export default function FlowerShopPage() {
                             </button>
                         )}
                     </div>
-                    <div className="flower-chat-messages" aria-live="polite">
+                    <div className="flower-chat-messages" ref={transcript} aria-live="polite">
                         {messages.length === 0 && (
                             <div className="flower-message">{welcomeMessage}</div>
                         )}
@@ -192,7 +197,7 @@ export default function FlowerShopPage() {
                         </button>
                     )}
                     <p className="flower-chat-footnote">
-                        {t("Orders require a configured database to be saved. Card payments are not connected.")}
+                        {t("Sample flow. Real enquiries are placed with your shop's Telegram assistant.")}
                     </p>
                 </section>
             </div>

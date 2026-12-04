@@ -19,7 +19,7 @@ test("public pages, callbacks and demo APIs render without the session refresh p
 });
 
 test("all account pages and protected APIs still refresh session cookies", () => {
-    for (const path of ["/dashboard", "/dashboard/settings", "/onboarding", "/api/business-profile", "/api/chat", "/api/orders", "/api/billing", "/api/billing/trial", "/api/billing/payments/123", "/api/telegram/setup", "/api/whatsapp/setup", "/api/whatsapp/connect", "/api/whatsapp/inbox"]) {
+    for (const path of ["/dashboard", "/dashboard/settings", "/onboarding", "/api/business-profile", "/api/chat", "/api/orders", "/api/analytics", "/api/feedback", "/api/billing", "/api/billing/trial", "/api/billing/payments/123", "/api/telegram/setup", "/api/whatsapp/setup", "/api/whatsapp/connect", "/api/whatsapp/inbox"]) {
         assert.equal(matches(path), true, path);
     }
 });

@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { BusinessProfileEditor } from "@/components/business-profile-editor";
 import { AppearanceControls } from "@/components/appearance-controls";
+import { FloralMark } from "@/components/floral-mark";
 import { useWorkspaceSession, writeWorkspace } from "@/lib/workspace";
 import type { BusinessProfile } from "@/lib/business";
 import "../floral-theme.css";
@@ -41,7 +42,7 @@ export default function OnboardingPage() {
     return (
         <main className="setup-page setup-quick-page">
             <header className="setup-header">
-                <Link href="/" className="brand"><span className="brand-mark"><Flower2 size={20} /></span>FloralAI</Link>
+                <Link href="/" className="brand"><span className="brand-mark"><FloralMark /></span>FloralAI</Link>
                 <div className="setup-header-actions"><AppearanceControls /><Link href="/dashboard" className="business-text-button">В кабинет</Link></div>
             </header>
             <div className="setup-layout">

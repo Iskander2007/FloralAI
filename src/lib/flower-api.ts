@@ -24,6 +24,7 @@ type RequestBody = {
     step: FlowerFlowStep;
     draft: FlowerOrderDraft;
     idempotencyKey: string;
+    preview?: boolean;
 };
 
 const validSteps = new Set<FlowerFlowStep>([
@@ -80,6 +81,7 @@ function validRequest(value: unknown): value is RequestBody {
         validDraft(body.draft) &&
         typeof body.idempotencyKey === "string" &&
         /^[\da-f-]{36}$/i.test(body.idempotencyKey)
+        && (body.preview === undefined || typeof body.preview === "boolean")
     );
 }
 
@@ -265,6 +267,8 @@ export async function handleFlowerAssistantRequest(request: Request) {
                 return reply(body, flowerText(locale, "incomplete-order"), "occasion", emptyFlowerOrder);
             }
 
+            if (body.preview) return reply(body, flowerText(locale, "preview-complete"), "complete");
+
             try {
                 const existing = await prisma.flowerOrder.findUnique({
                     where: { idempotencyKey: body.idempotencyKey },
@@ -321,6 +325,6 @@ export async function handleFlowerAssistantRequest(request: Request) {
             }
 
         case "complete":
-            return reply(body, flowerText(locale, "already-placed"));
+            return reply(body, flowerText(locale, body.preview ? "preview-complete" : "already-placed"));
     }
 }

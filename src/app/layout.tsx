@@ -1,27 +1,23 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
 import type { ReactNode } from "react";
 import { LanguageProvider } from "@/components/language-provider";
 import { ThemeProvider } from "@/components/theme-provider";
 import { themeInitScript } from "@/lib/theme";
-import { defaultLocale, translate } from "@/lib/i18n";
+import { defaultLocale } from "@/lib/i18n";
 import "./globals.css";
 import "./product.css";
 import "./themes.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin", "cyrillic"],
-});
+import "./usability.css";
+import "./fonts.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_APP_URL ??
-      "https://floral-ai-git-main-iskander11.vercel.app",
+      "https://floral-ai-pi.vercel.app",
   ),
-  title: translate(defaultLocale, "FloralAI | Thoughtful conversations, beautifully handled"),
+  title: "FloralAI — Telegram-помощник для цветочного магазина",
   description:
-    "Умный помощник для цветочных магазинов и малого бизнеса. Отвечайте клиентам, принимайте заявки и помогайте с заказами круглосуточно.",
+    "Каталог букетов, ответы клиентам и заявки из Telegram в одном кабинете. 7 дней бесплатно, затем от 9 950 ₸ в месяц. Оплата через Kaspi.",
   openGraph: {
     title: "FloralAI | Умный помощник для вашего бизнеса",
     description:
@@ -45,7 +41,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       data-theme="light"
       lang={defaultLocale}
       data-scroll-behavior="smooth"
-      className={`${geistSans.variable} h-full antialiased`}
+      className="h-full antialiased"
     >
       <head>
         <script id="floralai-theme" dangerouslySetInnerHTML={{ __html: themeInitScript }} />

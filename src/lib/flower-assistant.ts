@@ -217,6 +217,11 @@ const flowerCopy: Record<string, Record<FlowerLocale, string>> = {
         ru: "Не удалось сохранить заказ. Проверьте подключение базы данных и попробуйте ещё раз.",
         kk: "Тапсырысты сақтау мүмкін болмады. Дерекқор байланысын тексеріп, қайталап көріңіз.",
     },
+    "preview-complete": {
+        en: "Demo complete. You have checked the bouquet and delivery details. No order was sent to a shop and no payment was taken. Your own Telegram assistant saves confirmed customer enquiries in your workspace.",
+        ru: "Демо пройдено. Вы проверили букет и детали доставки. Заявка магазину не отправлена, оплата не проводилась. Ваш Telegram-помощник сохраняет подтверждённые заявки клиентов в кабинете.",
+        kk: "Демо аяқталды. Гүл шоғы мен жеткізу мәліметтерін тексердіңіз. Дүкенге өтінім жіберілмеді, төлем алынбады. Өз Telegram көмекшіңіз расталған клиент өтінімдерін кабинетке сақтайды.",
+    },
     "order-saved": {
         en: "Order saved. Reference: {id}. The shop will contact you to confirm availability, delivery and payment.",
         ru: "Заказ сохранён. Номер: {id}. Магазин свяжется с вами для подтверждения наличия, доставки и оплаты.",
@@ -300,14 +305,14 @@ export function answerFlowerQuestion(message: string, locale: FlowerLocale = "ru
             .map((item) => `• ${flowerProductName(item.id, locale)} — ${formatKzt(item.priceKzt, locale)}`)
             .join("\n")}\n\n${flowerText(locale, "sample-price-disclaimer")}`;
     }
-    if (/налич|есть ли|свеж|ассортимент|available|in stock|fresh|бар ма|қолда бар/.test(text)) {
-        return flowerText(locale, "stock-answer");
-    }
     if (/достав|привез|курьер|deliver|shipping|жеткіз/.test(text)) {
         return flowerText(locale, "delivery-answer");
     }
-    if (/оплат|карт|перевод|налич|pay|card|cash|төлем|карта/.test(text)) {
+    if (/оплат|карт|перевод|наличн|pay|card|cash|төлем|төлей|карта/.test(text)) {
         return flowerText(locale, "payment-answer");
+    }
+    if (/налич|есть ли|свеж|ассортимент|available|in stock|fresh|бар ма|қолда бар/.test(text)) {
+        return flowerText(locale, "stock-answer");
     }
     return null;
 }

@@ -1,0 +1,80 @@
+/* Shared reading and layout rules for the workspace, auth and order demo. */
+html { -webkit-text-size-adjust: 100%; }
+body { min-width: 0; }
+:where(h1,h2,h3,h4,p,li,dt,dd,small,strong,label,button,a) { overflow-wrap: anywhere; }
+img, video, canvas { max-width: 100%; }
+button, input, select, textarea { max-width: 100%; }
+svg { flex-shrink: 0; }
+.brand-mark > svg { width: 24px; height: 24px; }
+:root .setup-aside::after { content: none; }
+:root :is(.auth-card,.setup-main,.setup-aside,.dashboard-content,.dashboard-panel,.subscription-billing,.flower-intro,.flower-chat,.business-field,.business-fields,.catalog-card,.order-card) { min-width: 0; }
+:root :is(.auth-page,.dashboard-shell,.setup-page,.flower-page) { background: var(--theme-page); }
+:root :is(.auth-form,.setup-form,.business-profile-editor,.subscription-billing,.dashboard-content,.flower-page) :is(input,select,textarea) { min-width: 0; font-size: 16px; }
+:root .auth-form > label, :root .auth-intro, :root .auth-switch, :root .auth-form .auth-google, :root .auth-form .auth-submit { font-size: 15px; }
+:root :is(.auth-error,.auth-notice,.auth-code-change,.auth-code-resend,.auth-terms,.auth-back) { font-size: 13px; line-height: 1.6; }
+:root :is(.auth-kicker,.auth-divider,.auth-side-note p) { font-size: 12px; }
+:root :is(.auth-google,.auth-submit) { height: auto; min-height: 48px; padding-block: 12px; white-space: normal; }
+:root :is(.setup-aside > p,.setup-form > p,.setup-form > label,.setup-footer,.business-field,.business-template small) { font-size: 14px; line-height: 1.6; }
+:root :is(.business-option,.business-template,.business-save,.business-primary,.catalog-form button) { min-height: 44px; white-space: normal; }
+:root :is(.dashboard-page-heading p,.dashboard-panel-heading p,.empty-state p,.setup-checklist,.assistant-status,.settings-panel p) { font-size: 14px; line-height: 1.65; }
+:root .dashboard-page-heading { gap: 18px; flex-wrap: wrap; }
+:root :is(.dashboard-page-heading,.panel-heading,.subscription-request-actions,.status-actions,.business-actions,.catalog-actions) > * { min-width: 0; }
+:root :is(.dashboard-panel-heading,.subscription-section-heading,.subscription-admin-header,.subscription-request-top,.subscription-request-actions) { flex-wrap: wrap; }
+:root :is(.dashboard-nav-item,.dashboard-nav-label,.sidebar-account b,.sidebar-account span,.metric-card > div,.metric-card > small,.select-period,.channel-state) { font-size: 13px; }
+:root :is(.metric-card,.channel-card,.dashboard-panel,.subscription-plan) { border-radius: 8px; box-shadow: none; }
+:root :is(.subscription-billing,.whatsapp-channel,.business-profile-editor) :is(p,label,button,small,dt,dd) { font-size: 14px; line-height: 1.6; }
+:root :is(.subscription-total,.subscription-payment-notice,.subscription-request-badge) { flex-wrap: wrap; white-space: normal; }
+:root .subscription-total { gap: 12px; }
+:root :is(.subscription-request-badge,.subscription-payment-notice > span,.subscription-plan-tag) { font-size: 13px; white-space: normal; }
+:root :is(.subscription-start,.subscription-secondary,.subscription-cancel,.subscription-request-actions button) { height: auto; min-height: 44px; padding-block: 10px; white-space: normal; text-align: center; }
+:root .flower-intro > p, :root .flower-message { font-size: 16px; line-height: 1.7; }
+:root :is(.flower-product b,.flower-product strong,.flower-product small,.flower-prompts button,.flower-chat-footnote,.flower-disclosure,.flower-chat-header b,.flower-chat-header small) { font-size: 14px; line-height: 1.6; }
+:root .flower-product { grid-template-columns: 24px minmax(0,1fr) auto; gap: 12px; padding-block: 14px; }
+:root .flower-product > div { min-width: 0; }
+:root .flower-composer input { font-size: 16px; }
+:root :is(.flower-prompts button,.flower-composer button,.theme-toggle,.language-switcher,.sidebar-close) { min-height: 44px; }
+:root .flower-intro h1 { font-size: clamp(2rem,5vw,3.3rem); letter-spacing: -.04em; }
+:root .flower-header { height: auto; min-height: 80px; gap: 14px; padding-block: 14px; }
+:root .language-switcher select { font-size: 14px; }
+:root .language-switcher { max-width: 155px; }
+@media (max-width: 950px) {
+    :root .flower-layout { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 767px) {
+    :root .dashboard-topbar { height: auto; min-height: 66px; flex-wrap: wrap; gap: 8px; padding-block: 10px; }
+    :root .topbar-actions { flex-wrap: wrap; gap: 8px; }
+    :root .breadcrumb { min-width: 0; font-size: 13px; }
+    :root .dashboard-page-heading h1 { font-size: clamp(1.7rem,7vw,2.2rem); }
+    :root .dashboard-page-heading p { max-width: none; font-size: 14px; }
+    :root .dashboard-page-heading > .button { font-size: 14px; min-height: 44px; padding: 10px 14px; }
+    :root .dashboard-content { padding: 24px 18px 40px; }
+    :root .metrics-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    :root .metric-card { padding: 16px; }
+    :root .metric-card > div { gap: 8px; align-items: start; }
+    :root .dashboard-two-col { grid-template-columns: minmax(0,1fr); }
+    :root .status-actions { flex-wrap: wrap; }
+    :root .status-actions button { min-height: 44px; font-size: 13px; padding: 8px 12px; }
+    :root .subscription-intro > div:nth-child(2), :root .subscription-payment-notice > div { min-width: 0; flex-basis: 160px; }
+    :root .subscription-discount { margin-left: 0; }
+    :root .subscription-state-heading > span { margin-left: 0; overflow-wrap: anywhere; }
+    :root .subscription-payment-notice > span { margin-left: 0; white-space: normal; }
+    :root .subscription-intro h2 { font-size: 19px; }
+    :root .subscription-plan-price { flex-wrap: wrap; }
+    :root .setup-footer { flex-wrap: wrap; gap: 10px; padding: 16px 18px; }
+    :root .setup-footer span:last-child { font-size: 12px; }
+    :root .setup-aside > p { font-size: 14px; }
+    :root .setup-exit { font-size: 13px; }
+    :root .flower-layout { gap: 32px; margin-top: 32px; }
+    :root .flower-intro h1 br { display: none; }
+    :root .flower-chat { min-height: 0; }
+    :root .flower-chat-messages { min-height: 280px; max-height: 460px; }
+    :root .flower-demo-badge { font-size: 12px; }
+}
+@media (max-width: 380px) {
+    :root .flower-product { grid-template-columns: 20px minmax(0,1fr); }
+    :root .flower-product > strong { grid-column: 2; }
+    :root .subscription-total strong { font-size: 19px; }
+    :root .auth-card { padding: 24px 18px; }
+    :root .auth-page { padding-inline: 14px; }
+    :root .dashboard-topbar .preview-pill { display: none; }
+}

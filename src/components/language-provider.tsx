@@ -42,7 +42,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
                 ? "Log in to FloralAI"
                 : pathname === "/signup"
                   ? "Create your FloralAI account"
-                  : "FloralAI | Thoughtful conversations, beautifully handled";
+                  : "FloralAI — Telegram assistant for flower shops";
         const timer = window.setTimeout(() => {
             document.title = translate(locale, title);
         }, 0);

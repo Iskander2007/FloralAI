@@ -43,6 +43,7 @@ export function WhatsAppChannel() {
     const [turns, setTurns] = useState<Turn[]>([]);
     const [selected, setSelected] = useState("");
     const [inboxBusy, setInboxBusy] = useState(false);
+    const [now, setNow] = useState(() => Date.now());
     const pending = useRef<Prepared | null>(null);
     const session = useRef<{ code?: string; wabaId?: string; phoneId?: string }>({});
     const launched = useRef(false);
@@ -100,13 +101,23 @@ export function WhatsAppChannel() {
     }, [complete]);
 
     useEffect(() => {
+        const clock = window.setInterval(() => setNow(Date.now()), 60_000);
+        return () => window.clearInterval(clock);
+    }, []);
+
+    useEffect(() => {
         if (!setup?.connection?.id) return;
         const controller = new AbortController();
-        setInboxBusy(true);
-        api<{ chats: Chat[]; messages: Turn[] }>(`inbox${selected ? `?customer=${encodeURIComponent(selected)}` : ""}`, "GET", undefined, controller.signal)
-            .then((result) => { setChats(result.chats); setTurns(result.messages); })
-            .catch((cause) => { if (!controller.signal.aborted) setError(cause instanceof Error ? cause.message : "Не удалось загрузить диалоги."); })
-            .finally(() => { if (!controller.signal.aborted) setInboxBusy(false); });
+        async function loadInbox() {
+            setInboxBusy(true);
+            try {
+                const result = await api<{ chats: Chat[]; messages: Turn[] }>(`inbox${selected ? `?customer=${encodeURIComponent(selected)}` : ""}`, "GET", undefined, controller.signal);
+                if (!controller.signal.aborted) { setChats(result.chats); setTurns(result.messages); }
+            } catch (cause) {
+                if (!controller.signal.aborted) setError(cause instanceof Error ? cause.message : "Не удалось загрузить диалоги.");
+            } finally { if (!controller.signal.aborted) setInboxBusy(false); }
+        }
+        void loadInbox();
         return () => controller.abort();
     }, [setup, selected]);
 
@@ -165,7 +176,7 @@ export function WhatsAppChannel() {
     }
 
     const connection = setup?.connection;
-    const expired = !!connection?.token_expires_at && new Date(connection.token_expires_at).getTime() <= Date.now();
+    const expired = !!connection?.token_expires_at && new Date(connection.token_expires_at).getTime() <= now;
     const connected = !!connection?.connected_at && !expired;
     return (
         <section className="dashboard-panel whatsapp-channel" aria-label="WhatsApp для вашего бизнеса" aria-busy={loading}>

@@ -2,9 +2,7 @@
     min-height: 100vh;
     padding: 0 30px 56px;
     background:
-        radial-gradient(ellipse at 8% 38%, var(--theme-raised) 0, transparent 32%),
-        radial-gradient(ellipse at 88% 9%, var(--theme-raised) 0, transparent 29%),
-        var(--theme-page);
+        var(--theme-inset);
 }
 
 .flower-header {
