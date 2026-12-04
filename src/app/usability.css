@@ -9,6 +9,8 @@ svg { flex-shrink: 0; }
 :root .setup-aside::after { content: none; }
 :root :is(.auth-card,.setup-main,.setup-aside,.dashboard-content,.dashboard-panel,.subscription-billing,.flower-intro,.flower-chat,.business-field,.business-fields,.catalog-card,.order-card) { min-width: 0; }
 :root :is(.auth-page,.dashboard-shell,.setup-page,.flower-page) { background: var(--theme-page); }
+:root :is(.auth-card,.setup-aside,.dashboard-panel,.subscription-intro,.subscription-plan,.flower-chat) { box-shadow: none; border-radius: 6px; }
+:root :is(.site-header,.dashboard-topbar,.flower-header,.setup-header) { backdrop-filter: none; background: var(--theme-page); }
 :root :is(.auth-form,.setup-form,.business-profile-editor,.subscription-billing,.dashboard-content,.flower-page) :is(input,select,textarea) { min-width: 0; font-size: 16px; }
 :root .auth-form > label, :root .auth-intro, :root .auth-switch, :root .auth-form .auth-google, :root .auth-form .auth-submit { font-size: 15px; }
 :root :is(.auth-error,.auth-notice,.auth-code-change,.auth-code-resend,.auth-terms,.auth-back) { font-size: 13px; line-height: 1.6; }

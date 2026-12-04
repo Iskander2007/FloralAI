@@ -1,14 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { Check, Menu, Minus, Plus, Send, X } from "lucide-react";
+import { Menu, Minus, Plus, Send, X } from "lucide-react";
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { AppearanceControls } from "@/components/appearance-controls";
 import { useLanguage } from "@/components/language-provider";
 import { FloralMark } from "@/components/floral-mark";
 import { answerFlowerQuestion } from "@/lib/flower-assistant";
 import { landingCopy } from "@/lib/landing-copy";
-import { plans, trialDays } from "@/lib/plans";
+import { plans } from "@/lib/plans";
 import "./landing.css";
 
 function Brand() {
@@ -40,9 +40,11 @@ function ChatDemo() {
     }
 
     return <div className="studio-demo">
-        <div className="studio-demo-heading"><FloralMark /><div><strong>{c.demoTitle}</strong><span>{c.demoSubtitle}</span></div><span className="studio-demo-tag">{c.example}</span></div>
+        <div className="studio-demo-heading">
+            <strong>{c.demoTitle}</strong>
+            <Link href="/flower-shop">{c.fullDemo}</Link>
+        </div>
         <div className="studio-transcript" ref={transcript} role="log" aria-label={c.demoTitle} aria-live="polite">
-            <p className="studio-bubble">{c.demoWelcome}</p>
             {messages.length === 0 && <><p className="studio-bubble studio-customer">{c.sampleQuestion}</p><p className="studio-bubble">{c.sampleAnswer}<strong className="studio-chat-price">12 000 ₸</strong></p></>}
             {messages.map((message, index) => <p className={`studio-bubble ${message.role === "customer" ? "studio-customer" : ""}`} key={index}>{message.content}</p>)}
         </div>
@@ -56,7 +58,7 @@ export default function Home() {
     const { locale } = useLanguage();
     const c = landingCopy[locale];
     const [menuOpen, setMenuOpen] = useState(false);
-    const [openFaq, setOpenFaq] = useState<number | null>(0);
+    const [openFaq, setOpenFaq] = useState<number | null>(null);
     const menuButton = useRef<HTMLButtonElement>(null);
     const numberLocale = locale === "en" ? "en-US" : locale === "kk" ? "kk-KZ" : "ru-RU";
 
@@ -74,23 +76,61 @@ export default function Home() {
         <header className="studio-header"><div className="studio-wrap studio-header-inner">
             <Brand />
             <nav id="studio-navigation" className={menuOpen ? "is-open" : ""} aria-label={c.navigation}>
-                {[["product", c.product], ["how", c.how], ["pricing", c.pricing], ["faq", c.faq]].map(([id, label]) => <a href={`#${id}`} onClick={() => setMenuOpen(false)} key={id}>{label}</a>)}
+                {[["demo", c.demoNav], ["how", c.how], ["pricing", c.pricing], ["faq", c.faq]].map(([id, label]) => <a href={`#${id}`} onClick={() => setMenuOpen(false)} key={id}>{label}</a>)}
                 <Link href="/login" className="studio-mobile-login" onClick={() => setMenuOpen(false)}>{c.login}</Link>
             </nav>
             <div className="studio-header-tools"><AppearanceControls /><Link href="/login" className="studio-header-login">{c.login}</Link><button ref={menuButton} type="button" className="studio-menu" aria-label={menuOpen ? c.close : c.menu} aria-expanded={menuOpen} aria-controls="studio-navigation" onClick={() => setMenuOpen((open) => !open)}>{menuOpen ? <X size={22} /> : <Menu size={22} />}</button></div>
         </div></header>
         <section className="studio-wrap studio-hero" id="main-content">
-            <div className="studio-hero-copy"><p className="studio-kicker">{c.kicker}</p><h1>{c.title}<span>{c.titleAccent}</span></h1><p className="studio-lead">{c.lead}</p><div className="studio-actions"><Link href="/signup" className="studio-button">{c.start}</Link><a href="#demo" className="studio-secondary">{c.tryDemo}</a></div><p className="studio-small studio-trial-note">{c.trialNote}</p><div className="studio-hero-note"><span className="studio-petal" aria-hidden="true"><FloralMark /></span><p>{c.heroNote}</p></div></div>
-            <div className="studio-hero-preview" id="demo"><ChatDemo /><Link href="/flower-shop" className="studio-preview-link">{c.fullDemo}</Link></div>
+            <div className="studio-hero-copy">
+                <p className="studio-kicker">{c.kicker}</p>
+                <h1>{c.title}</h1>
+                <p className="studio-lead">{c.lead}</p>
+                <div className="studio-actions">
+                    <Link href="/signup" className="studio-button">{c.start}</Link>
+                    <a href="#demo" className="studio-secondary">{c.tryDemo}</a>
+                </div>
+                <p className="studio-small studio-trial-note">{c.trialNote}</p>
+            </div>
+            <div className="studio-hero-preview" id="demo"><ChatDemo /></div>
         </section>
-        <section className="studio-wrap studio-workflow" id="how" aria-labelledby="how-heading"><div className="studio-section-intro"><p className="studio-kicker">{c.howKicker}</p><h2 id="how-heading">{c.howTitle}</h2></div><ol>{c.steps.map(([title, description]) => <li key={title}><h3>{title}</h3><p>{description}</p></li>)}</ol></section>
-        <section className="studio-product-band" id="product"><div className="studio-wrap studio-product-grid">
-            <div className="studio-product-copy"><p className="studio-kicker">{c.productKicker}</p><h2>{c.productTitle}</h2><p>{c.productLead}</p><ul className="studio-feature-list">{c.features.map(([title, description]) => <li key={title}><Check size={18} aria-hidden="true" /><div><h3>{title}</h3><p>{description}</p></div></li>)}</ul><Link className="studio-text-link" href="/signup">{c.createShop}</Link></div>
-            <div className="studio-order-example"><p className="studio-order-caption">{c.orderExample}</p><div className="studio-order-slip"><div className="studio-slip-top"><FloralMark /><span>{c.orderHeading}</span></div><h3>{c.orderProduct}</h3><p className="studio-slip-subtitle">{c.orderOccasion}</p><dl>{c.orderDetails.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl><div className="studio-slip-total"><span>{c.bouquetPrice}</span><strong>12 000 ₸</strong></div><p className="studio-small">{c.deliveryNote}</p><div className="studio-slip-status"><Check size={16} />{c.orderStatus}</div></div><p className="studio-small studio-order-footnote">{c.orderFootnote}</p></div>
-        </div></section>
-        <section className="studio-wrap studio-pricing" id="pricing"><div className="studio-pricing-intro"><div><p className="studio-kicker">{c.pricingKicker}</p><h2>{c.pricingTitle}</h2></div><p>{c.pricingLead}</p></div><div className="studio-price-layout"><div className="studio-trial"><span className="studio-trial-number">{trialDays}<span>{c.days}</span></span><h3>{c.trialTitle}</h3><p>{c.trialDescription}</p><Link href="/signup" className="studio-button">{c.start}</Link><span className="studio-small">{c.noCard}</span></div><div className="studio-paid-plans">{(["starter", "business"] as const).map((key) => <article className="studio-plan" key={key}><div className="studio-plan-title"><h3>{plans[key].name}</h3><p>{c[key]}</p></div><p className="studio-plan-price"><strong>{plans[key].monthlyPriceKzt.toLocaleString(numberLocale)} ₸</strong><span>{c.perMonth}</span></p><Link href={`/signup?plan=${key}`} className="studio-plan-link">{c.choose} {plans[key].name}</Link></article>)}<p className="studio-plan-note">{c.planNote}</p><div className="studio-payment-note"><strong>{c.paymentTitle}</strong><p>{c.paymentDescription}</p></div></div></div></section>
-        <section className="studio-wrap studio-faq" id="faq"><div><p className="studio-kicker">{c.faqKicker}</p><h2>{c.faqTitle}</h2><p>{c.faqLead}</p></div><div>{c.questions.map(([question, answer], index) => <article className="studio-faq-item" key={question}><h3><button type="button" aria-expanded={openFaq === index} aria-controls={`studio-answer-${index}`} onClick={() => setOpenFaq(openFaq === index ? null : index)}>{question}{openFaq === index ? <Minus size={19} /> : <Plus size={19} />}</button></h3><div id={`studio-answer-${index}`} hidden={openFaq !== index}><p>{answer}</p></div></article>)}</div></section>
-        <section className="studio-final"><div className="studio-wrap studio-final-inner"><div><p className="studio-kicker">FloralAI</p><h2>{c.finalTitle}</h2><p>{c.finalLead}</p></div><Link href="/signup" className="studio-button">{c.start}</Link></div></section>
-        <footer className="studio-wrap studio-footer"><Brand /><p>{c.footer}</p><div><Link href="/login">{c.login}</Link><Link href="/flower-shop">{c.tryDemo}</Link><a href="#pricing">{c.pricing}</a></div><small>© {new Date().getFullYear()} FloralAI</small></footer>
+        <section className="studio-wrap studio-section studio-workflow" id="how" aria-labelledby="how-heading">
+            <h2 id="how-heading">{c.how}</h2>
+            <ol>{c.steps.map(([title, description]) => (
+                <li key={title}><h3>{title}</h3><p>{description}</p></li>
+            ))}</ol>
+        </section>
+        <section className="studio-wrap studio-section studio-pricing" id="pricing" aria-labelledby="pricing-heading">
+            <div className="studio-section-heading"><h2 id="pricing-heading">{c.pricing}</h2><p>{c.pricingLead}</p></div>
+            <div className="studio-pricing-content">
+                <table className="studio-plans" aria-labelledby="pricing-heading">
+                    <colgroup><col className="studio-plan-name" /><col className="studio-plan-amount" /><col className="studio-plan-action" /></colgroup>
+                    <thead><tr><th scope="col">{c.planLabel}</th><th scope="col">{c.priceLabel}</th><th scope="col"><span className="visually-hidden">{c.choose}</span></th></tr></thead>
+                    <tbody>{(["starter", "business"] as const).map((key) => (
+                        <tr key={key}>
+                            <th scope="row">{plans[key].name}</th>
+                            <td className="studio-plan-price">{plans[key].monthlyPriceKzt.toLocaleString(numberLocale)} ₸</td>
+                            <td><Link href={`/signup?plan=${key}`} className="studio-plan-link" aria-label={`${c.choose} ${plans[key].name}`}>{c.choose}</Link></td>
+                        </tr>
+                    ))}</tbody>
+                </table>
+                <p className="studio-plan-note">{c.planNote}</p>
+                <div className="studio-payment-note"><h3>{c.paymentTitle}</h3><p>{c.paymentDescription}</p></div>
+            </div>
+        </section>
+        <section className="studio-wrap studio-section studio-faq" id="faq" aria-labelledby="faq-heading">
+            <h2 id="faq-heading">{c.faq}</h2>
+            <div>{c.questions.map(([question, answer], index) => (
+                <article className="studio-faq-item" key={question}>
+                    <h3><button type="button" aria-expanded={openFaq === index} aria-controls={`studio-answer-${index}`} onClick={() => setOpenFaq(openFaq === index ? null : index)}>{question}{openFaq === index ? <Minus size={18} /> : <Plus size={18} />}</button></h3>
+                    <div id={`studio-answer-${index}`} hidden={openFaq !== index}><p>{answer}</p></div>
+                </article>
+            ))}</div>
+        </section>
+        <footer className="studio-wrap studio-footer">
+            <Brand />
+            <nav aria-label={c.footerNavigation}><Link href="/signup">{c.start}</Link><Link href="/login">{c.login}</Link><Link href="/flower-shop">{c.demoNav}</Link></nav>
+            <small>© {new Date().getFullYear()} FloralAI</small>
+        </footer>
     </main>;
 }

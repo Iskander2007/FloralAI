@@ -1,45 +1,93 @@
 import type { Locale } from "./i18n";
 
 type Copy = {
-    skip: string; navigation: string; product: string; how: string; pricing: string; faq: string; login: string; close: string; menu: string;
-    kicker: string; title: string; titleAccent: string; lead: string; start: string; tryDemo: string; trialNote: string; heroNote: string;
-    demoTitle: string; demoSubtitle: string; example: string; demoWelcome: string; sampleQuestion: string; sampleAnswer: string; demoPrompts: string; prompts: string[]; message: string; send: string; demoDisclosure: string; demoFallback: string; fullDemo: string;
-    howKicker: string; howTitle: string; steps: [string, string][];
-    productKicker: string; productTitle: string; productLead: string; features: [string, string][]; createShop: string;
-    orderExample: string; orderHeading: string; orderProduct: string; orderOccasion: string; orderDetails: [string, string][]; bouquetPrice: string; deliveryNote: string; orderStatus: string; orderFootnote: string;
-    pricingKicker: string; pricingTitle: string; pricingLead: string; days: string; trialTitle: string; trialDescription: string; noCard: string; starter: string; business: string; perMonth: string; choose: string; planNote: string; paymentTitle: string; paymentDescription: string;
-    faqKicker: string; faqTitle: string; faqLead: string; questions: [string, string][]; finalTitle: string; finalLead: string; footer: string;
+    skip: string; navigation: string; footerNavigation: string; demoNav: string;
+    how: string; pricing: string; faq: string; login: string; close: string; menu: string;
+    kicker: string; title: string; lead: string; start: string; tryDemo: string; trialNote: string;
+    demoTitle: string; sampleQuestion: string; sampleAnswer: string; demoPrompts: string;
+    prompts: string[]; message: string; send: string; demoDisclosure: string; demoFallback: string; fullDemo: string;
+    steps: [string, string][]; pricingLead: string; planLabel: string; priceLabel: string; choose: string;
+    planNote: string; paymentTitle: string; paymentDescription: string; questions: [string, string][];
 };
 
 export const landingCopy: Record<Locale, Copy> = {
     ru: {
-        skip: "К содержимому", navigation: "Основная навигация", product: "Возможности", how: "Подключение", pricing: "Тарифы", faq: "Вопросы", login: "Войти", close: "Закрыть меню", menu: "Открыть меню",
-        kicker: "Помощник для цветочного магазина", title: "Вы собираете букеты.", titleAccent: "FloralAI — заявки.", lead: "Показывает ваш каталог в Telegram, отвечает на вопросы и собирает детали заказа. Все заявки — в одном кабинете.", start: "Начать бесплатно", tryDemo: "Попробовать демо", trialNote: "7 дней бесплатно · без карты и автосписаний", heroNote: "Больше времени на цветы. Меньше — на одинаковые вопросы в переписке.",
-        demoTitle: "Ваш цветочный магазин", demoSubtitle: "Так выглядит ответ помощника", example: "Демо", demoWelcome: "Здравствуйте! Помогу выбрать букет. Для какого повода ищете цветы?", sampleQuestion: "На день рождения, до 15 000 ₸", sampleAnswer: "Подойдёт весенний букет из примера каталога. Состав и наличие уточнит флорист.", demoPrompts: "Примеры вопросов", prompts: ["Какие цены?", "Есть доставка?", "Как оплатить?"], message: "Задайте вопрос о букетах", send: "Отправить сообщение", demoDisclosure: "Пример каталога. Переписка здесь не создаёт заказ.", demoFallback: "В этом примере можно спросить о ценах, доставке или оплате. Полный сценарий выбора букета доступен в демо заказа ниже.", fullDemo: "Пройти весь сценарий заказа",
-        howKicker: "Подключение", howTitle: "От вашего каталога до первой заявки", steps: [["Добавьте магазин", "Укажите название, часы работы и условия доставки."], ["Загрузите букеты", "Добавьте собственные фото, названия и актуальные цены."], ["Подключите Telegram", "Получите ссылку для клиентов и принимайте заявки в кабинете."]],
-        productKicker: "Порядок в заказах", productTitle: "Все детали — до того, как вы возьмётесь за букет.", productLead: "Помощник уточнит пожелания и попросит клиента проверить заказ. Вы увидите готовую заявку и сами подтвердите наличие и доставку.", features: [["Ваш каталог и ваши цены", "Помощник использует товары, которые вы добавили в магазин."], ["Контакты и доставка в заявке", "Имя, телефон, адрес, дата и выбранный букет сохраняются вместе."], ["Понятные статусы", "Берите заявки в работу, отмечайте выполненные или отменяйте."]], createShop: "Создать свой магазин",
-        orderExample: "Пример заявки в кабинете", orderHeading: "Заявка на букет", orderProduct: "Весенний букет", orderOccasion: "На день рождения · сезонные цветы", orderDetails: [["Клиент", "Контакты указаны в заявке"], ["Получение", "Доставка по адресу клиента"], ["Дата и время", "Пожелания клиента сохранены"]], bouquetPrice: "Стоимость букета", deliveryNote: "Доставка рассчитывается магазином отдельно.", orderStatus: "Клиент проверил детали", orderFootnote: "Это образец интерфейса. Реальные заявки доступны только владельцу магазина.",
-        pricingKicker: "Прозрачная стоимость", pricingTitle: "Сначала попробуйте. Потом решите.", pricingLead: "Первая неделя — для проверки сервиса на своём магазине. Дальше оплата за выбранный период.", days: "дней", trialTitle: "На знакомство с FloralAI", trialDescription: "Каталог, Telegram-помощник и управление заявками доступны в пробный период.", noCard: "Карта для старта не нужна", starter: "Для начала работы магазина", business: "Альтернативный тариф", perMonth: "в месяц", choose: "Выбрать", planNote: "Сейчас оба тарифа включают одинаковые функции: каталог, базу знаний, Telegram и заявки. Командный доступ и дополнительные помощники пока не входят.", paymentTitle: "Оплата через Kaspi", paymentDescription: "Выберите тариф в кабинете и запросите счёт на свой номер Kaspi. Счёт выставляется вручную; доступ продлевается после проверки поступления. Автосписаний нет.",
-        faqKicker: "До начала работы", faqTitle: "Частые вопросы", faqLead: "Коротко о том, как устроен сервис.", questions: [["Что нужно для подключения?", "Аккаунт FloralAI, описание магазина и хотя бы один товар в каталоге. В кабинете откройте «Каналы» и подключите Telegram. Затем разместите свою ссылку для покупателей."], ["Помощник сам подтверждает наличие?", "Нет. Он показывает сохранённый каталог и собирает пожелания клиента. Окончательное наличие, стоимость и возможность доставки подтверждает магазин."], ["Чем демо отличается от моего магазина?", "В демо используются примерные букеты и цены. В вашем Telegram-помощнике — профиль и товары, которые вы сохранили в кабинете."], ["Как оплачивается подписка?", "Через ручной счёт в Kaspi. Запросите его в разделе «Тариф и оплата», оплатите в приложении банка и отправьте оплату на проверку. Подписка активируется после сверки поступления."], ["Кто видит контакты моих клиентов?", "Заявки и данные магазина привязаны к аккаунту владельца. Другие владельцы не получают к ним доступ. Для работы с личным кабинетом нужно войти."]], finalTitle: "Пусть следующий заказ начнётся с вашего каталога.", finalLead: "Создайте магазин, добавьте букеты и проверьте помощника сами.", footer: "Каталог. Диалоги. Заявки на букеты.",
+        skip: "К содержимому", navigation: "Основная навигация", footerNavigation: "Ссылки внизу страницы",
+        demoNav: "Демо", how: "Подключение", pricing: "Тарифы", faq: "Вопросы", login: "Войти", close: "Закрыть меню", menu: "Открыть меню",
+        kicker: "Для цветочных магазинов",
+        title: "Заявки на букеты из Telegram.",
+        lead: "Клиент выбирает букет в Telegram. Вы получаете заявку с контактами и деталями доставки.",
+        start: "Создать магазин", tryDemo: "Посмотреть демо", trialNote: "7 дней бесплатно. Затем от 9 950 ₸/мес.",
+        demoTitle: "Пример диалога", sampleQuestion: "Нужен букет до 15 000 ₸.",
+        sampleAnswer: "Есть весенний букет. Наличие и доставку подтвердит флорист.",
+        demoPrompts: "Примеры вопросов", prompts: ["Какие цены?", "Есть доставка?", "Как оплатить?"],
+        message: "Спросите о букетах", send: "Отправить сообщение", demoDisclosure: "Учебный каталог. Заказ не создаётся.",
+        demoFallback: "Здесь можно спросить о ценах, доставке и оплате. Полный сценарий заказа — по ссылке над чатом.", fullDemo: "Сценарий заказа",
+        steps: [
+            ["Магазин", "Укажите название, часы работы и условия доставки."],
+            ["Каталог", "Добавьте свои фотографии букетов и цены."],
+            ["Telegram", "Подключите бота и поделитесь ссылкой. Заявки появятся в кабинете."],
+        ],
+        pricingLead: "7 дней на пробу, без карты.", planLabel: "Тариф", priceLabel: "В месяц", choose: "Выбрать",
+        planNote: "Оба тарифа сейчас включают одинаковые функции: профиль магазина, каталог, Telegram и заявки.",
+        paymentTitle: "Оплата через Kaspi",
+        paymentDescription: "Запросите счёт в кабинете. Выставляем его вручную, доступ продлеваем после проверки оплаты. Автосписаний нет.",
+        questions: [
+            ["Как оплачивается подписка?", "Выберите тариф в кабинете, запросите счёт и оплатите в Kaspi. Нажмите «Я оплатил» — после проверки продлим доступ."],
+            ["Кто подтверждает наличие и доставку?", "Владелец магазина. Помощник показывает сохранённый каталог и собирает пожелания клиента."],
+            ["Кто видит данные клиентов?", "Заявки доступны только владельцу аккаунта. Другие магазины не видят ваши контакты и заказы."],
+        ],
     },
     en: {
-        skip: "Skip to content", navigation: "Main navigation", product: "Features", how: "Get connected", pricing: "Pricing", faq: "Questions", login: "Log in", close: "Close menu", menu: "Open menu",
-        kicker: "An assistant for flower shops", title: "You make bouquets.", titleAccent: "FloralAI takes enquiries.", lead: "Shows your catalog in Telegram, answers questions and collects order details. Every enquiry in one workspace.", start: "Start for free", tryDemo: "Try the demo", trialNote: "7 days free · no card or automatic charges", heroNote: "More time for flowers. Less time answering the same questions.",
-        demoTitle: "Your flower shop", demoSubtitle: "An example assistant conversation", example: "Demo", demoWelcome: "Hello! I can help you choose a bouquet. What is the occasion?", sampleQuestion: "A birthday, up to 15,000 ₸", sampleAnswer: "The spring bouquet in our sample catalog fits your budget. The florist will confirm the flowers and availability.", demoPrompts: "Example questions", prompts: ["What are the prices?", "Do you deliver?", "How can I pay?"], message: "Ask about bouquets", send: "Send message", demoDisclosure: "Sample catalog. This conversation does not create an order.", demoFallback: "Ask about prices, delivery or payment here. For the complete bouquet selection flow, open the order demo below.", fullDemo: "Try the complete order flow",
-        howKicker: "Getting connected", howTitle: "From your catalog to your first enquiry", steps: [["Add your shop", "Set your name, opening hours and delivery terms."], ["Upload your bouquets", "Add your own photos, product names and current prices."], ["Connect Telegram", "Get a customer link and manage enquiries in your workspace."]],
-        productKicker: "Orders, organised", productTitle: "Get the details before making the bouquet.", productLead: "The assistant asks for the customer's preferences and lets them check the order. You get an enquiry and confirm availability and delivery yourself.", features: [["Your catalog and prices", "The assistant uses the products you add to your shop."], ["Contact and delivery details together", "Name, phone, address, date and bouquet are saved in one enquiry."], ["Clear order statuses", "Start work, mark an order complete or cancel it."]], createShop: "Create your shop",
-        orderExample: "Example enquiry in your workspace", orderHeading: "Bouquet enquiry", orderProduct: "Spring bouquet", orderOccasion: "Birthday · seasonal flowers", orderDetails: [["Customer", "Contact details saved with the enquiry"], ["Delivery", "To the customer's address"], ["Date and time", "Customer preferences saved"]], bouquetPrice: "Bouquet price", deliveryNote: "The shop calculates delivery separately.", orderStatus: "Details checked by the customer", orderFootnote: "An interface example. Actual enquiries are only visible to the shop owner.",
-        pricingKicker: "Clear pricing", pricingTitle: "Try it first. Then decide.", pricingLead: "Use the first week to try the service with your shop. Then pay for the period you choose.", days: "days", trialTitle: "To get to know FloralAI", trialDescription: "Catalog, Telegram assistant and order management are available during the trial.", noCard: "No card needed to start", starter: "To get your shop started", business: "An alternative plan", perMonth: "per month", choose: "Choose", planNote: "Both plans currently include the same features: catalog, business knowledge, Telegram and enquiries. Team access and extra assistants are not included yet.", paymentTitle: "Pay through Kaspi", paymentDescription: "Choose a plan in your workspace and request an invoice using your Kaspi phone number. Invoices are issued manually; access is extended after the payment is verified. No automatic charges.",
-        faqKicker: "Before you start", faqTitle: "Common questions", faqLead: "How the service works.", questions: [["What do I need to get connected?", "A FloralAI account, your shop details and at least one catalog product. Open Channels in your workspace, connect Telegram, then share your customer link."], ["Does the assistant confirm availability?", "No. It shows the saved catalog and collects the customer's preferences. The shop confirms availability, final prices and delivery."], ["How is the demo different from my shop?", "The demo uses sample bouquets and prices. Your Telegram assistant uses the profile and products saved in your workspace."], ["How do I pay for a subscription?", "Request a manual Kaspi invoice in Plan & billing, pay in your banking app and submit it for verification. Your subscription is activated after the payment is checked."], ["Who can see my customers' contact details?", "Shop information and enquiries belong to the owner's account. Other owners cannot access them. You need to log in to use your workspace."]], finalTitle: "Let your next order start with your catalog.", finalLead: "Create your shop, add bouquets and try the assistant yourself.", footer: "Catalog. Conversations. Bouquet enquiries.",
+        skip: "Skip to content", navigation: "Main navigation", footerNavigation: "Footer links",
+        demoNav: "Demo", how: "Setup", pricing: "Pricing", faq: "Questions", login: "Log in", close: "Close menu", menu: "Open menu",
+        kicker: "For flower shops", title: "Bouquet enquiries from Telegram.",
+        lead: "Customers choose a bouquet in Telegram. You receive an enquiry with their contact and delivery details.",
+        start: "Create your shop", tryDemo: "See the demo", trialNote: "7 days free. Then from 9,950 ₸/month.",
+        demoTitle: "Example conversation", sampleQuestion: "A bouquet under 15,000 ₸, please.",
+        sampleAnswer: "The spring bouquet fits. The florist will confirm availability and delivery.",
+        demoPrompts: "Example questions", prompts: ["What are the prices?", "Do you deliver?", "How can I pay?"],
+        message: "Ask about bouquets", send: "Send message", demoDisclosure: "Sample catalog. No order is created.",
+        demoFallback: "Ask about prices, delivery or payment. The link above opens the complete order flow.", fullDemo: "Order flow",
+        steps: [
+            ["Shop", "Set your name, opening hours and delivery terms."],
+            ["Catalog", "Add your own bouquet photos and prices."],
+            ["Telegram", "Connect your bot and share its link. Enquiries appear in your workspace."],
+        ],
+        pricingLead: "7 days to try it. No card needed.", planLabel: "Plan", priceLabel: "Per month", choose: "Choose",
+        planNote: "Both plans currently include the same features: shop profile, catalog, Telegram and enquiries.",
+        paymentTitle: "Pay through Kaspi",
+        paymentDescription: "Request an invoice in your workspace. We issue it manually and extend access after verifying payment. No automatic charges.",
+        questions: [
+            ["How do I pay for a subscription?", "Choose a plan, request an invoice and pay in Kaspi. Select “I have paid”; access is extended after verification."],
+            ["Who confirms availability and delivery?", "The shop owner. The assistant shows the saved catalog and collects the customer's preferences."],
+            ["Who can see customer details?", "Only the account owner can access enquiries. Other shops cannot see your customers or orders."],
+        ],
     },
     kk: {
-        skip: "Мазмұнға өту", navigation: "Негізгі навигация", product: "Мүмкіндіктер", how: "Қосу", pricing: "Тарифтер", faq: "Сұрақтар", login: "Кіру", close: "Мәзірді жабу", menu: "Мәзірді ашу",
-        kicker: "Гүл дүкенінің көмекшісі", title: "Сіз гүл шоғын жасайсыз.", titleAccent: "FloralAI өтінім жинайды.", lead: "Telegram-да каталогыңызды көрсетеді, сұрақтарға жауап береді және тапсырыс мәліметтерін жинайды. Барлық өтінім бір кабинетте.", start: "Тегін бастау", tryDemo: "Демоны көру", trialNote: "7 күн тегін · картасыз, автоматты төлемсіз", heroNote: "Гүлдерге көбірек уақыт. Бірдей сұрақтарға жауап беруге азырақ уақыт.",
-        demoTitle: "Сіздің гүл дүкеніңіз", demoSubtitle: "Көмекші жауабының мысалы", example: "Демо", demoWelcome: "Сәлеметсіз бе! Гүл шоғын таңдауға көмектесемін. Қандай жағдайға қажет?", sampleQuestion: "Туған күнге, 15 000 ₸ дейін", sampleAnswer: "Мысал каталогтағы көктемгі гүл шоғы сәйкес келеді. Құрамы мен бар-жоғын флорист растайды.", demoPrompts: "Сұрақ мысалдары", prompts: ["Бағасы қанша?", "Жеткізу бар ма?", "Қалай төлеймін?"], message: "Гүлдер туралы сұрақ қойыңыз", send: "Хабарлама жіберу", demoDisclosure: "Каталог мысалы. Бұл әңгіме тапсырыс жасамайды.", demoFallback: "Мұнда баға, жеткізу немесе төлем туралы сұрауға болады. Гүл таңдау жолын төмендегі тапсырыс демосынан көріңіз.", fullDemo: "Тапсырыс беру жолын толық көру",
-        howKicker: "Қосу", howTitle: "Каталогтан алғашқы өтінімге дейін", steps: [["Дүкенді қосыңыз", "Атауын, жұмыс уақытын және жеткізу шарттарын көрсетіңіз."], ["Гүлдерді жүктеңіз", "Өз фотосуреттеріңізді, тауар атаулары мен бағаларын қосыңыз."], ["Telegram-ды қосыңыз", "Клиенттерге сілтеме беріп, өтінімдерді кабинетте қабылдаңыз."]],
-        productKicker: "Тапсырыстағы тәртіп", productTitle: "Гүл шоғын жасамас бұрын барлық мәліметті алыңыз.", productLead: "Көмекші клиенттің тілегін нақтылап, тапсырысты тексеруді сұрайды. Сіз дайын өтінімді көріп, тауар мен жеткізу мүмкіндігін растайсыз.", features: [["Өз каталогыңыз бен бағаңыз", "Көмекші дүкеніңізге қосқан тауарларды пайдаланады."], ["Байланыс пен жеткізу бір өтінімде", "Аты, телефоны, мекенжайы, күні мен гүл шоғы бірге сақталады."], ["Түсінікті мәртебелер", "Өтінімді жұмысқа алыңыз, аяқтаңыз немесе бас тартыңыз."]], createShop: "Өз дүкенімді жасау",
-        orderExample: "Кабинеттегі өтінім мысалы", orderHeading: "Гүл шоғына өтінім", orderProduct: "Көктемгі гүл шоғы", orderOccasion: "Туған күнге · маусымдық гүлдер", orderDetails: [["Клиент", "Байланыс мәліметтері өтінімде"], ["Алу тәсілі", "Клиент мекенжайына жеткізу"], ["Күні мен уақыты", "Клиенттің тілегі сақталған"]], bouquetPrice: "Гүл шоғының бағасы", deliveryNote: "Жеткізу құнын дүкен бөлек есептейді.", orderStatus: "Клиент мәліметті тексерді", orderFootnote: "Бұл интерфейс мысалы. Нақты өтінімдерді тек дүкен иесі көреді.",
-        pricingKicker: "Ашық баға", pricingTitle: "Алдымен байқап көріңіз. Содан кейін шешіңіз.", pricingLead: "Алғашқы аптада сервисті өз дүкеніңізде тексеріңіз. Кейін таңдаған мерзімге төлеңіз.", days: "күн", trialTitle: "FloralAI-мен танысуға", trialDescription: "Каталог, Telegram көмекшісі және өтінімдерді басқару сынақ мерзімінде қолжетімді.", noCard: "Бастау үшін карта қажет емес", starter: "Дүкен жұмысын бастауға", business: "Балама тариф", perMonth: "айына", choose: "Таңдау", planNote: "Қазір екі тарифте де бірдей мүмкіндіктер бар: каталог, білім базасы, Telegram және өтінімдер. Топтық қолжетімділік пен қосымша көмекшілер әзірге кірмейді.", paymentTitle: "Kaspi арқылы төлеу", paymentDescription: "Кабинетте тарифті таңдап, Kaspi нөміріңізге шот сұратыңыз. Шот қолмен жіберіледі, төлем тексерілгеннен кейін қолжетімділік ұзартылады. Автоматты төлем жоқ.",
-        faqKicker: "Бастамас бұрын", faqTitle: "Жиі қойылатын сұрақтар", faqLead: "Сервис жұмысы туралы қысқаша.", questions: [["Қосу үшін не қажет?", "FloralAI аккаунты, дүкен сипаттамасы және каталогта кемінде бір тауар. Кабинетте «Арналар» бөлімін ашып, Telegram-ды қосыңыз. Содан кейін клиент сілтемесін бөлісіңіз."], ["Көмекші тауардың бар-жоғын растай ма?", "Жоқ. Ол сақталған каталогты көрсетіп, клиент тілегін жинайды. Тауардың бар-жоғын, соңғы баға мен жеткізуді дүкен растайды."], ["Демо мен дүкенімнің айырмашылығы қандай?", "Демода гүл шоқтары мен бағалар мысал ретінде берілген. Сіздің Telegram көмекшіңіз кабинетте сақталған профиль мен тауарларды пайдаланады."], ["Жазылым қалай төленеді?", "«Тариф және төлем» бөлімінде Kaspi шотын сұратыңыз, банк қосымшасында төлеп, тексеруге жіберіңіз. Жазылым төлем тексерілгеннен кейін іске қосылады."], ["Клиенттерімнің байланыс мәліметтерін кім көреді?", "Өтінімдер мен дүкен мәліметтері иесінің аккаунтына тиесілі. Басқа дүкен иелері оларды көрмейді. Кабинетпен жұмыс істеу үшін кіру қажет."]], finalTitle: "Келесі тапсырыс каталогыңыздан басталсын.", finalLead: "Дүкен жасаңыз, гүлдерді қосып, көмекшіні өзіңіз тексеріңіз.", footer: "Каталог. Диалогтар. Гүлге өтінімдер.",
+        skip: "Мазмұнға өту", navigation: "Негізгі навигация", footerNavigation: "Төменгі сілтемелер",
+        demoNav: "Демо", how: "Қосу", pricing: "Тарифтер", faq: "Сұрақтар", login: "Кіру", close: "Мәзірді жабу", menu: "Мәзірді ашу",
+        kicker: "Гүл дүкендеріне арналған", title: "Telegram арқылы гүлге өтінімдер.",
+        lead: "Клиент гүл шоғын Telegram-да таңдайды. Байланыс пен жеткізу мәліметтері бар өтінім кабинетіңізге түседі.",
+        start: "Дүкен ашу", tryDemo: "Демоны көру", trialNote: "7 күн тегін. Кейін айына 9 950 ₸ бастап.",
+        demoTitle: "Диалог мысалы", sampleQuestion: "15 000 ₸ дейін гүл шоғы керек.",
+        sampleAnswer: "Көктемгі гүл шоғы бар. Бар-жоғын және жеткізуді флорист растайды.",
+        demoPrompts: "Сұрақ мысалдары", prompts: ["Бағасы қанша?", "Жеткізу бар ма?", "Қалай төлеймін?"],
+        message: "Гүлдер туралы сұраңыз", send: "Хабарлама жіберу", demoDisclosure: "Каталог мысалы. Тапсырыс жасалмайды.",
+        demoFallback: "Баға, жеткізу немесе төлем туралы сұраңыз. Толық тапсырыс жолы — чат үстіндегі сілтемеде.", fullDemo: "Тапсырыс жолы",
+        steps: [
+            ["Дүкен", "Атауын, жұмыс уақытын және жеткізу шарттарын көрсетіңіз."],
+            ["Каталог", "Гүлдердің өз фотосуреттеріңіз бен бағаларын қосыңыз."],
+            ["Telegram", "Ботты қосып, сілтемесін бөлісіңіз. Өтінімдер кабинетке түседі."],
+        ],
+        pricingLead: "Сынауға 7 күн. Карта қажет емес.", planLabel: "Тариф", priceLabel: "Айына", choose: "Таңдау",
+        planNote: "Екі тарифте де бірдей мүмкіндіктер бар: дүкен профилі, каталог, Telegram және өтінімдер.",
+        paymentTitle: "Kaspi арқылы төлеу",
+        paymentDescription: "Кабинетте шот сұратыңыз. Шотты қолмен жібереміз, төлем тексерілгеннен кейін қолжетімділікті ұзартамыз. Автоматты төлем жоқ.",
+        questions: [
+            ["Жазылым қалай төленеді?", "Кабинетте тариф таңдап, шот сұратыңыз және Kaspi-де төлеңіз. «Мен төледім» батырмасын басыңыз — тексергеннен кейін қолжетімділік ұзартылады."],
+            ["Тауардың бар-жоғын және жеткізуді кім растайды?", "Дүкен иесі. Көмекші сақталған каталогты көрсетіп, клиент тілегін жинайды."],
+            ["Клиент мәліметтерін кім көреді?", "Өтінімдер тек аккаунт иесіне қолжетімді. Басқа дүкендер клиенттеріңіз бен тапсырыстарыңызды көрмейді."],
+        ],
     },
 };
