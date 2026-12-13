@@ -2,7 +2,7 @@
 
 import Script from "next/script";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Check, MessageCircle, Pause, Play, RefreshCw, ShieldCheck } from "lucide-react";
+import { IconCheck as Check, IconMessageCircle as MessageCircle, IconPlayerPause as Pause, IconPlayerPlay as Play, IconRefresh as RefreshCw, IconShieldCheck as ShieldCheck } from "@tabler/icons-react";
 import "./whatsapp-channel.css";
 
 type Connection = {

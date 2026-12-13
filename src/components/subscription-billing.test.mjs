@@ -58,7 +58,7 @@ function mount(fetcher) {
         const require = compiled.require.bind(compiled);
         compiled.require = (specifier) => {
             if (specifier === "react") return react;
-            if (specifier === "lucide-react") return new Proxy({}, { get: () => () => null });
+            if (specifier === "@tabler/icons-react") return new Proxy({}, { get: () => () => null });
             if (specifier === "@/lib/plans") return load("plans");
             if (specifier === "@/components/subscription-payments") return load("payments");
             if (specifier.endsWith(".css")) return {};
@@ -112,7 +112,7 @@ function mount(fetcher) {
         return value?.props ? text(value.props.children) : "";
     }
     const button = (label) => {
-        const result = nodes(tree).find((node) => node.type === "button" && text(node).trim() === label);
+        const result = nodes(tree).find((node) => node.type === "button" && (node.props["aria-label"] || text(node).trim()) === label);
         assert.ok(result, `button ${label} exists`);
         return result;
     };
@@ -168,7 +168,7 @@ function server({ operator = false, initialPayment = null } = {}) {
         if (path === "/api/billing/payments" && options.method === "POST") {
             const body = JSON.parse(options.body);
             const monthly = body.plan === "starter" ? 9950 : 24950;
-            state.payment = payment("requested", { plan: body.plan, billing_cycle: body.cycle, kaspi_phone: body.phone,
+            state.payment = payment("verification_requested", { plan: body.plan, billing_cycle: body.cycle, kaspi_phone: body.phone,
                 amount_kzt: body.cycle === "annual" ? monthly * 12 * 0.8 : monthly });
             return Response.json({ payment: state.payment });
         }
@@ -184,7 +184,7 @@ function server({ operator = false, initialPayment = null } = {}) {
     return state;
 }
 
-test("buyer can select an annual plan, see the discounted total and request a Kaspi invoice without entering a card", async () => {
+test("buyer sees the recipient and annual amount, then reports a phone transfer without activating access", async () => {
     const state = server();
     const ui = mount(state.fetch);
     await flush();
@@ -192,15 +192,16 @@ test("buyer can select an annual plan, see the discounted total and request a Ka
     ui.click("Выбрать Business");
     await flush();
     ui.change("Период оплаты", "annual");
-    ui.change("Номер телефона Kaspi", "8 (777) 123-45-67");
+    ui.change("Ваш номер Kaspi", "8 (777) 123-45-67");
     await flush();
     assert.match(ui.text(), /239\s520 ₸/);
-    ui.submit("Запросить счёт Kaspi");
+    ui.submit("Я перевёл — отправить на проверку");
     await flush();
     const mutation = state.calls.find(({ options }) => options.method === "POST");
     assert.deepEqual(JSON.parse(mutation.options.body), { plan: "business", cycle: "annual", phone: "+77771234567" });
-    assert.match(ui.text(), /Ждёт выставления счёта/);
-    assert.match(ui.text(), /Дождитесь сообщения в приложении Kaspi.kz/);
+    assert.match(ui.text(), /Проверяем оплату/);
+    assert.match(ui.text(), /Владелец FloralAI проверяет поступление денег/);
+    assert.match(ui.text(), /\+7 707 575 79 78/);
     assert.doesNotMatch(ui.text(), /Подписка активна|Управление оплатой FloralAI/);
     assert.ok(ui.disabled("Выбрать Starter"), "an open invoice prevents choosing a different price");
 });
@@ -209,15 +210,15 @@ test("buyer monthly invoice uses the displayed price and validates the Kaspi pho
     const state = server();
     const ui = mount(state.fetch);
     await flush();
-    ui.change("Номер телефона Kaspi", "123");
+    ui.change("Ваш номер Kaspi", "123");
     await flush();
-    ui.submit("Запросить счёт Kaspi");
+    ui.submit("Я перевёл — отправить на проверку");
     await flush();
     assert.match(ui.text(), /Укажите номер Kaspi в формате/);
     assert.equal(state.calls.some(({ options }) => options.method === "POST"), false);
-    ui.change("Номер телефона Kaspi", "+7 777 123 45 67");
+    ui.change("Ваш номер Kaspi", "+7 777 123 45 67");
     await flush();
-    ui.submit("Запросить счёт Kaspi");
+    ui.submit("Я перевёл — отправить на проверку");
     await flush();
     assert.deepEqual(JSON.parse(state.calls.find(({ options }) => options.method === "POST").options.body), {
         plan: "starter", cycle: "monthly", phone: "+77771234567",
@@ -229,43 +230,40 @@ test("Я оплатил sends a verification request while paid access waits for
     const state = server({ initialPayment: payment("invoice_sent") });
     const ui = mount(state.fetch);
     await flush();
-    ui.click("Я оплатил — отправить на проверку");
+    ui.click("Я перевёл — отправить на проверку");
     await flush();
     assert.deepEqual(JSON.parse(state.calls.find(({ options }) => options.method === "PATCH").options.body), { action: "mark_paid" });
     assert.match(ui.text(), /Проверяем оплату/);
-    assert.match(ui.text(), /Подписка активируется после подтверждения поступления денег/);
+    assert.match(ui.text(), /Владелец проверит поступление и активирует подписку/);
     assert.doesNotMatch(ui.text(), /Подписка активна|Подписка оплачена/);
     assert.equal(state.subscription, null);
 });
 
-test("operator sends the invoice, then needs the exact received amount, reference and bank verification to approve", async () => {
-    const state = server({ operator: true, initialPayment: payment("requested") });
+test("only the owner can activate access after confirming amount, bank reference and actual receipt", async () => {
+    const state = server({ operator: true, initialPayment: payment("verification_requested") });
     const ui = mount(state.fetch);
     await flush();
     assert.match(ui.text(), /Управление оплатой FloralAI/);
-    ui.click("Счёт выставлен в Kaspi");
-    await flush();
-    assert.deepEqual(JSON.parse(state.calls.find(({ options }) => options.method === "PATCH").options.body), { action: "mark_sent" });
-    assert.ok(ui.disabled("Подтвердить оплату и подписку"));
+    assert.ok(ui.disabled("Подтвердить перевод и активировать подписку"));
     ui.change("Номер операции в Kaspi", "KASPI-123");
     await flush();
-    assert.ok(ui.disabled("Подтвердить оплату и подписку"), "a reference alone is not bank verification");
+    assert.ok(ui.disabled("Подтвердить перевод и активировать подписку"), "a reference alone is not bank verification");
     ui.change("Я проверил поступление", true);
     ui.change("Фактически получено", "1000");
     await flush();
-    ui.submit("Подтвердить оплату и подписку");
+    ui.submit("Подтвердить перевод и активировать подписку");
     await flush();
     assert.match(ui.text(), /должно поступить ровно 9\s950 ₸/);
-    assert.equal(state.calls.filter(({ options }) => options.method === "PATCH").length, 1);
+    assert.equal(state.calls.filter(({ options }) => options.method === "PATCH").length, 0);
     ui.change("Фактически получено", "9950");
     await flush();
-    ui.submit("Подтвердить оплату и подписку");
+    ui.submit("Подтвердить перевод и активировать подписку");
     await flush();
     const approvals = state.calls.filter(({ options }) => options.method === "PATCH");
-    assert.deepEqual(JSON.parse(approvals[1].options.body), { action: "approve", amount: 9950, reference: "KASPI-123" });
+    assert.deepEqual(JSON.parse(approvals[0].options.body), { action: "approve", amount: 9950, reference: "KASPI-123" });
     assert.match(ui.text(), /Подписка оплачена/);
     assert.match(ui.text(), /Бесплатная неделя сохраняется полностью/);
-    assert.match(ui.text(), /Счетов, требующих действий, пока нет/);
+    assert.match(ui.text(), /Переводов на проверке пока нет/);
 });
 
 test("late background billing data cannot erase a newly requested invoice", async () => {
@@ -283,13 +281,13 @@ test("late background billing data cannot erase a newly requested invoice", asyn
     ui.poll();
     await flush();
     assert.ok(completeOld, "the background GET is still pending");
-    ui.change("Номер телефона Kaspi", "+77771234567");
+    ui.change("Ваш номер Kaspi", "+77771234567");
     await flush();
-    ui.submit("Запросить счёт Kaspi");
+    ui.submit("Я перевёл — отправить на проверку");
     await flush();
     assert.equal(oldSignal.aborted, true);
-    assert.match(ui.text(), /Ждёт выставления счёта/);
+    assert.match(ui.text(), /Проверяем оплату/);
     completeOld();
     await flush();
-    assert.match(ui.text(), /Ждёт выставления счёта/);
+    assert.match(ui.text(), /Проверяем оплату/);
 });

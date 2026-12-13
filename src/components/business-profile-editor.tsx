@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Check, ClipboardList, Save, Store, Truck } from "lucide-react";
+import { IconCheck as Check, IconClipboardList as ClipboardList, IconDeviceFloppy as Save, IconBuildingStore as Store, IconTruckDelivery as Truck } from "@tabler/icons-react";
 import type { BusinessProfile } from "@/lib/business";
 import { applyBusinessTemplate, businessTemplates, deliveryAreaOptions, hoursOptions, policyOptions, serviceOptions, toggleBusinessOption } from "@/lib/business-presets";
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent, useEffect, useState } from "react";
-import { ImagePlus, Pencil, Plus, Trash2, X } from "lucide-react";
+import { IconPhotoPlus as ImagePlus, IconPencil as Pencil, IconPlus as Plus, IconTrash as Trash2, IconX as X } from "@tabler/icons-react";
 import { useLanguage } from "@/components/language-provider";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import type { CatalogProduct } from "@/lib/catalog";

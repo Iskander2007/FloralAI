@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, Eye, EyeOff, Sparkles } from "lucide-react";
+import { IconArrowLeft as ArrowLeft, IconArrowRight as ArrowRight, IconEye as Eye, IconEyeOff as EyeOff } from "@tabler/icons-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useEffect, useState } from "react";
@@ -350,13 +350,7 @@ export function AuthForm({
                         {t(isSignup ? "Log in" : "Create a free account")}
                     </Link>
                 </p>
-                <div className="demo-disclosure">
-                    <Sparkles size={14} />
-                    <span>{authConfigured
-                        ? t("After saving, your business profile is stored in your account and available to your assistant.")
-                        : t("This is a local product preview. Account details stay in this browser; server authentication is not configured.")}
-                    </span>
-                </div>
+                {!authConfigured && <p className="demo-disclosure">{t("This is a local product preview. Account details stay in this browser; server authentication is not configured.")}</p>}
             </section>
             <div className="auth-side-note">
                 <span>01 / 05</span>

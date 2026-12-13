@@ -24,3 +24,5 @@ export const plans = {
         features: ["Business knowledge base", "Catalog with photos and prices", "Telegram assistant", "Order management"],
     },
 } as const;
+export const kaspiTransferPhone = "+77075757978";
+export const kaspiTransferPhoneLabel = "+7 707 575 79 78";

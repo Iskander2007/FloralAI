@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Copy, ExternalLink, Send } from "lucide-react";
+import { IconCopy as Copy, IconExternalLink as ExternalLink, IconSend2 as Send } from "@tabler/icons-react";
 import { useLanguage } from "@/components/language-provider";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { translateError } from "@/lib/i18n";

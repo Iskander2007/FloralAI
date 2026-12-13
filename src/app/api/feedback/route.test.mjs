@@ -12,8 +12,7 @@ function load(source, context) {
     loaded._compile(ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText, import.meta.filename);
     return loaded.exports;
 }
-const analyticsSource = await readFile(new URL("./route.ts", import.meta.url), "utf8");
-const feedbackSource = await readFile(new URL("../feedback/route.ts", import.meta.url), "utf8");
+const feedbackSource = await readFile(new URL("./route.ts", import.meta.url), "utf8");
 function setup() {
     const calls = [];
     const result = { data: null, error: null };
@@ -22,26 +21,11 @@ function setup() {
     query.then = (resolve) => Promise.resolve(result).then(resolve);
     const context = { client: { auth: { getUser: async () => ({ data: { user: { id: "verified-owner" } }, error: null }) },
         rpc: async (...args) => { calls.push(["rpc",...args]); return result; }, from: (name) => { calls.push(["from",name]); return query; } } };
-    return { context, calls, result, analytics: load(analyticsSource, context), feedback: load(feedbackSource, context) };
+    return { context, calls, result, feedback: load(feedbackSource, context) };
 }
 function post(body, origin = "https://floral.example") {
     return new Request("https://floral.example/api/feedback", { method: "POST", headers: { origin, "Content-Type": "application/json" }, body: typeof body === "string" ? body : JSON.stringify(body) });
 }
-
-test("analytics requires a verified session, accepts only bounded periods and never accepts an owner from the request", async () => {
-    const s = setup();
-    assert.equal((await s.analytics.GET(new Request("https://floral.example/api/analytics?days=365"))).status, 400);
-    assert.deepEqual(s.calls, []);
-    s.result.data = { orders: 3 };
-    const response = await s.analytics.GET(new Request("https://floral.example/api/analytics?days=7&owner_id=victim"));
-    assert.deepEqual(s.calls, [["rpc", "business_activity", { requested_days: 7 }]]);
-    assert.equal(response.headers.get("Cache-Control"), "private, no-store");
-    assert.deepEqual(await response.json(), { orders: 3 });
-    s.context.client.auth.getUser = async () => ({ data: { user: null }, error: null });
-    assert.equal((await s.analytics.GET(new Request("https://floral.example/api/analytics"))).status, 401);
-    s.context.client = null;
-    assert.equal((await s.analytics.GET(new Request("https://floral.example/api/analytics"))).status, 503);
-});
 
 test("feedback validates origin, session, rating and length before saving only under the verified owner", async () => {
     const s = setup();

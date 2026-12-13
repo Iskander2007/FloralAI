@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Check, ClipboardList, MapPin, Phone, RefreshCw, Truck, UserRound } from "lucide-react";
+import { IconCheck as Check, IconClipboardList as ClipboardList, IconMapPin as MapPin, IconPhone as Phone, IconRefresh as RefreshCw, IconTruckDelivery as Truck, IconUser as UserRound } from "@tabler/icons-react";
 
 type OrderStatus = "awaiting_confirmation" | "confirmed" | "cancelled" | "fulfilled";
 

@@ -1,28 +1,6 @@
 "use client";
 
-import {
-    Activity,
-    ArrowRight,
-    ArrowUpRight,
-    BadgeCheck,
-    Bot,
-    BookOpen,
-    CalendarDays,
-    Check,
-    ChevronDown,
-    CircleHelp,
-    CreditCard,
-    Flower2,
-    Globe2,
-    LayoutDashboard,
-    LogOut,
-    MessageCircle,
-    Plus,
-    Send,
-    Settings,
-    Sparkles,
-    X,
-} from "lucide-react";
+import { IconArrowRight as ArrowRight, IconArrowUpRight as ArrowUpRight, IconRosetteDiscountCheck as BadgeCheck, IconMessageChatbot as Bot, IconBook2 as BookOpen, IconCalendarWeek as CalendarDays, IconCheck as Check, IconChevronDown as ChevronDown, IconHelpCircle as CircleHelp, IconCreditCard as CreditCard, IconFlower as Flower2, IconWorld as Globe2, IconLayoutSidebar as LayoutDashboard, IconLogout as LogOut, IconMessageCircle as MessageCircle, IconPlus as Plus, IconSend2 as Send, IconAdjustmentsHorizontal as Settings, IconLeaf as Sparkles, IconX as X } from "@tabler/icons-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useState, useSyncExternalStore } from "react";
@@ -42,7 +20,7 @@ import { TelegramChannel } from "@/components/telegram-channel";
 import { WhatsAppChannel } from "@/components/whatsapp-channel";
 import { BusinessProfileEditor } from "@/components/business-profile-editor";
 import { SalesOrders } from "@/components/sales-orders";
-import { BusinessActivity } from "@/components/business-activity";
+import { ProductFeedback } from "@/components/product-feedback";
 import { SubscriptionBilling } from "@/components/subscription-billing";
 import { SubscriptionAccessBanner } from "@/components/subscription-access-banner";
 import { emptySalesState, type SalesState } from "@/lib/sales-assistant";
@@ -56,7 +34,6 @@ type View =
     | "orders"
     | "knowledge"
     | "catalog"
-    | "analytics"
     | "integrations"
     | "settings"
     | "billing";
@@ -81,7 +58,6 @@ const navigation: {
             icon: BookOpen,
             group: "BUILD",
         },
-        { id: "analytics", label: "Analytics", icon: Activity, group: "BUILD" },
         { id: "integrations", label: "Channels", icon: Globe2, group: "BUILD" },
         { id: "settings", label: "Settings", icon: Settings, group: "ACCOUNT" },
         {
@@ -522,7 +498,6 @@ export default function DashboardPage() {
                                             </button>
                                         </div>
                                     </div>
-                                    <BusinessActivity compact />
                                     <div className="dashboard-two-col">
                                         <section className="dashboard-panel">
                                             <div className="panel-heading">
@@ -743,8 +718,6 @@ export default function DashboardPage() {
 
                             {view === "catalog" && <ProductCatalog />}
 
-                            {view === "analytics" && <BusinessActivity />}
-
                             {view === "integrations" && (
                                 <>
                                     <div className="dashboard-page-heading">
@@ -788,6 +761,7 @@ export default function DashboardPage() {
                                             setNotice("Профиль бизнеса сохранён в аккаунте.");
                                         }}
                                     />
+                                    <ProductFeedback />
                                 </>
                             )}
 

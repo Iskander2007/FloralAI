@@ -39,7 +39,7 @@ export function SubscriptionAccessBanner() {
     if (!billing) return null;
     const paid = billing.subscription && billing.subscription.state !== "expired";
     const trial = billing.trial?.state === "trialing";
-    const text = billing.canManagePayments ? "Счета Kaspi и подтверждение подписок доступны в разделе «Тариф и оплата»."
+    const text = billing.canManagePayments ? "Проверка переводов и активация подписок доступны в разделе «Тариф и оплата»."
         : paid ? "Подписка оплачена. Управление оплатой — в разделе «Тариф и оплата»."
             : trial ? `Пробная неделя: осталось дней — ${billing.trial!.daysRemaining}. Все функции доступны, списаний нет.`
                 : "Пробный доступ завершён. Для новых заказов и настройки бота оформите подписку. Сохранённые заявки доступны.";

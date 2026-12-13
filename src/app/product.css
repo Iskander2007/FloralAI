@@ -2295,15 +2295,6 @@
     color: var(--theme-accent);
 }
 
-.analytics-empty {
-    min-height: 350px;
-    margin-top: 13px;
-}
-
-.analytics-empty .empty-state {
-    min-height: 340px;
-}
-
 .channel-cards {
     display: grid;
     grid-template-columns: repeat(2, 1fr);

@@ -43,7 +43,6 @@ export const config = {
         "/api/business-profile/:path*",
         "/api/chat/:path*",
         "/api/orders/:path*",
-        "/api/analytics/:path*",
         "/api/feedback/:path*",
         "/api/billing/:path*",
         "/api/telegram/setup/:path*",

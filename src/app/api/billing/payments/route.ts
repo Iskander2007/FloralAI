@@ -49,7 +49,7 @@ export async function POST(request: Request) {
     const client = await createSupabaseServerClient();
     if (!client) return NextResponse.json({ error: "Хранилище подписок пока недоступно." }, { status: 503, headers: noStore });
     const { data: auth, error: authError } = await client.auth.getUser();
-    if (authError || !auth.user) return NextResponse.json({ error: "Войдите, чтобы запросить счёт Kaspi." }, { status: 401, headers: noStore });
+    if (authError || !auth.user) return NextResponse.json({ error: "Войдите, чтобы сообщить о переводе." }, { status: 401, headers: noStore });
     let body: unknown;
     try {
         const raw = await request.text();

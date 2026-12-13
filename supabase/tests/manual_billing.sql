@@ -1,6 +1,14 @@
 begin;
-select set_config('floral.test_owner', (select u.id::text from auth.users u where u.email_confirmed_at is not null and not exists (select 1 from public.billing_operators b where b.user_id=u.id) limit 1), true),
-       set_config('floral.test_operator', (select user_id::text from public.billing_operators limit 1), true);
+do $$
+declare buyer uuid := gen_random_uuid(); stranger uuid := gen_random_uuid();
+begin
+    insert into auth.users(id,email,email_confirmed_at)
+        values(buyer,buyer::text || '@transfer-test.invalid',now()),
+              (stranger,stranger::text || '@transfer-test.invalid',now());
+    perform set_config('floral.test_owner',buyer::text,true);
+    perform set_config('floral.test_stranger',stranger::text,true);
+    perform set_config('floral.test_operator',(select user_id::text from public.billing_operators limit 1),true);
+end $$;
 select set_config('request.jwt.claim.sub', current_setting('floral.test_owner'), true);
 set local role authenticated;
 do $$
@@ -9,30 +17,46 @@ begin
     if public.is_subscription_operator() then raise exception 'Customer became operator'; end if;
     select * into payment from public.request_subscription_payment('starter','monthly','+77771234567');
     select * into duplicate from public.request_subscription_payment('business','annual','+77771234567');
-    if payment.id is distinct from duplicate.id or payment.amount_kzt <> 9950 or payment.owner_id <> auth.uid() then raise exception 'Forged or duplicate invoice'; end if;
+    if payment.id is distinct from duplicate.id or payment.status <> 'verification_requested' or payment.amount_kzt <> 9950 or payment.owner_id <> auth.uid() then raise exception 'Forged or duplicate invoice'; end if;
     if not public.has_workspace_access() then raise exception 'Trial access missing'; end if;
     perform set_config('floral.test_payment',payment.id::text,true);
     perform set_config('floral.test_trial_end',(select ends_at::text from public.business_trials where owner_id=auth.uid()),true);
     begin
         perform public.change_subscription_payment(payment.id,'mark_sent');
         raise exception 'Customer sent bank invoice';
-    exception when insufficient_privilege then null; end;
+    exception when invalid_parameter_value then null; end;
     begin
         perform public.change_subscription_payment(payment.id,'approve',9950,'test-receipt-1');
         raise exception 'Customer approved own payment';
     exception when insufficient_privilege then null; end;
-    begin
-        perform public.change_subscription_payment(payment.id,'mark_paid');
-        raise exception 'Unsent invoice marked paid';
-    exception when raise_exception then
-        if sqlerrm = 'Unsent invoice marked paid' then raise; end if;
-    end;
+    perform public.change_subscription_payment(payment.id,'mark_paid');
     begin
         insert into public.billing_operators(user_id) values(auth.uid());
         raise exception 'Customer escalated operator privilege';
     exception when insufficient_privilege then null; end;
+    begin
+        update public.subscription_payment_requests set status='approved' where id=payment.id;
+        raise exception 'Customer wrote payment state directly';
+    exception when insufficient_privilege then null; end;
 end;
 $$;
+reset role;
+select set_config('request.jwt.claim.sub', current_setting('floral.test_stranger'), true);
+set local role authenticated;
+do $$
+begin
+    if exists(select 1 from public.subscription_payment_requests where id=current_setting('floral.test_payment')::uuid) then
+        raise exception 'Another customer can see a payment';
+    end if;
+    begin
+        perform public.change_subscription_payment(current_setting('floral.test_payment')::uuid,'mark_paid');
+        raise exception 'Another customer reported the payment';
+    exception when insufficient_privilege then null; end;
+    begin
+        perform public.change_subscription_payment(current_setting('floral.test_payment')::uuid,'approve',9950,'forged');
+        raise exception 'Another customer activated a subscription';
+    exception when insufficient_privilege then null; end;
+end $$;
 reset role;
 select set_config('request.jwt.claim.sub', current_setting('floral.test_operator'), true);
 set local role authenticated;
@@ -40,8 +64,7 @@ do $$
 declare payment public.subscription_payment_requests; paid_end timestamptz;
 begin
     if not public.is_subscription_operator() then raise exception 'Operator membership unavailable'; end if;
-    select * into payment from public.change_subscription_payment(current_setting('floral.test_payment')::uuid,'mark_sent');
-    if payment.status <> 'invoice_sent' then raise exception 'Invoice was not sent'; end if;
+    select * into payment from public.subscription_payment_requests where id=current_setting('floral.test_payment')::uuid;
     begin
         perform public.change_subscription_payment(payment.id,'approve',1,'test-receipt-1');
         raise exception 'Wrong amount accepted';
@@ -78,7 +101,6 @@ select set_config('request.jwt.claim.sub', current_setting('floral.test_operator
 set local role authenticated;
 do $$
 begin
-    perform public.change_subscription_payment(current_setting('floral.test_payment_2')::uuid,'mark_sent');
     begin
         perform public.change_subscription_payment(current_setting('floral.test_payment_2')::uuid,'approve',239520,'test-receipt-1');
         raise exception 'Bank receipt was reused';

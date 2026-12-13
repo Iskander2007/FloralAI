@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Check, Flower2 } from "lucide-react";
+import { IconArrowRight as ArrowRight, IconCheck as Check, IconFlower as Flower2 } from "@tabler/icons-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";

@@ -80,3 +80,4 @@ svg { flex-shrink: 0; }
     :root .auth-page { padding-inline: 14px; }
     :root .dashboard-topbar .preview-pill { display: none; }
 }
+:root .tabler-icon { stroke-width: 1.6; }

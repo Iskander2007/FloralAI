@@ -254,3 +254,20 @@
     .subscription-request-actions .subscription-start { width: 100%; }
     .subscription-invoice-panel, .subscription-request { padding: 18px; }
 }
+.subscription-transfer { padding: 22px; border: 1px solid var(--theme-line); border-radius: 6px; }
+.subscription-transfer h3 { margin: 0 0 18px; font-size: 20px; font-weight: 550; }
+.subscription-transfer-details { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; }
+.subscription-transfer-details > div { display: grid; align-content: start; gap: 8px; min-width: 0; }
+.subscription-transfer-details span, .subscription-transfer-details small { color: var(--theme-secondary); font-size: 14px; }
+.subscription-transfer-details strong { font-size: clamp(20px,3vw,28px); font-weight: 550; overflow-wrap: anywhere; }
+.subscription-transfer-details button { justify-self: start; }
+@media (max-width: 560px) { .subscription-transfer { padding: 18px; } .subscription-transfer-details { grid-template-columns: 1fr; gap: 24px; } }
+.subscription-plan-switch { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.subscription-plan-switch > button { display: grid; gap: 6px; min-width: 0; padding: 16px; border: 1px solid var(--theme-line); border-radius: 5px; background: var(--theme-panel); color: var(--theme-text); text-align: left; font: inherit; cursor: pointer; }
+.subscription-plan-switch > button[aria-pressed="true"] { border-color: var(--theme-accent); background: var(--theme-accent-soft); }
+.subscription-plan-switch strong { font-size: 17px; font-weight: 550; }
+.subscription-plan-switch span { font-size: 14px; }
+.subscription-plan-switch small { font-size: 12px; color: var(--theme-accent); }
+.subscription-plan-switch > button:disabled { cursor: default; }
+.subscription-period { max-width: 340px; }
+:root .subscription-trial-summary { padding: 18px; }

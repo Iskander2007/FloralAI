@@ -1,6 +1,6 @@
 "use client";
 
-import { Globe2 } from "lucide-react";
+import { IconWorld as Globe2 } from "@tabler/icons-react";
 import { supportedLocales } from "@/lib/i18n";
 import { useLanguage } from "@/components/language-provider";
 

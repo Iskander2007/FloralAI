@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { CalendarDays, Check, CreditCard, Gift, LoaderCircle, RefreshCw } from "lucide-react";
-import { annualDiscount, plans, trialDays } from "@/lib/plans";
+import { IconCalendarWeek as CalendarDays, IconCreditCard as CreditCard, IconGift as Gift, IconLoader2 as LoaderCircle, IconRefresh as RefreshCw } from "@tabler/icons-react";
+import { annualDiscount, kaspiTransferPhone, kaspiTransferPhoneLabel, plans, trialDays } from "@/lib/plans";
 import { SubscriptionPayments } from "@/components/subscription-payments";
 import "@/app/subscription-billing.css";
 
@@ -40,16 +40,9 @@ type BillingState = {
     canManagePayments: boolean;
 };
 
-const availableFeatures = [
-    "Профиль бизнеса и быстрые шаблоны настройки",
-    "Каталог цветов с фотографиями и ценами",
-    "Telegram-бот для общения и оформления заказов",
-    "Заявки на сайте и управление их статусами",
-];
-
 const paymentLabels: Record<SubscriptionPayment["status"], string> = {
-    requested: "Ждёт выставления счёта",
-    invoice_sent: "Счёт выставлен",
+    requested: "Ожидает перевода",
+    invoice_sent: "Ожидает перевода",
     verification_requested: "Проверяем оплату",
     approved: "Оплата подтверждена",
     rejected: "Заявка отклонена",
@@ -185,12 +178,12 @@ export function SubscriptionBilling() {
             const result = await readJson<{ payment: SubscriptionPayment }>(await fetch(action === "request" ? "/api/billing/payments" : `/api/billing/payments/${billing.paymentRequest!.id}`, {
                 method: action === "request" ? "POST" : "PATCH",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(action === "request" ? { plan: selectedPlan, cycle, phone: normalizedPhone } : { action: "mark_paid" }),
+                body: JSON.stringify(action === "request" ? { plan: selectedPlan, cycle, phone: normalizedPhone } : { action }),
                 signal: controller.signal,
             }));
             if (!controller.signal.aborted) {
                 setBilling((previous) => previous ? { ...previous, paymentRequest: result.payment } : previous);
-                setNotice(action === "request" ? "Запрос сохранён. Дождитесь счёта в приложении Kaspi.kz." : "Сообщение об оплате отправлено на проверку. Подписка активируется после подтверждения поступления денег.");
+                setNotice("Сообщение о переводе отправлено. Владелец проверит поступление и активирует подписку.");
                 succeeded = true;
             }
         } catch (cause) {
@@ -205,7 +198,7 @@ export function SubscriptionBilling() {
         }
     }
 
-    function requestInvoice(event: FormEvent<HTMLFormElement>) {
+    function reportTransfer(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
         const compactPhone = phone.replace(/[\s()-]/g, "");
         const normalizedPhone = /^[78]\d{10}$/.test(compactPhone) ? `+7${compactPhone.slice(1)}` : compactPhone;
@@ -224,15 +217,13 @@ export function SubscriptionBilling() {
     const busy = loading || startingPlan !== null || paymentBusy !== null;
     const amount = cycle === "annual" ? Math.round(plans[selectedPlan].monthlyPriceKzt * 12 * (1 - annualDiscount)) : plans[selectedPlan].monthlyPriceKzt;
     const reload = () => { setLoading(true); setError(""); setRefreshKey((value) => value + 1); };
+    async function copyPhone() {
+        try { await navigator.clipboard.writeText(kaspiTransferPhone); setNotice("Номер для перевода скопирован."); }
+        catch { setError(`Скопируйте номер вручную: ${kaspiTransferPhoneLabel}.`); }
+    }
 
     return (
         <div className="subscription-billing" aria-busy={busy}>
-            <div className="subscription-intro">
-                <div className="subscription-intro-icon"><Gift size={23} aria-hidden="true" /></div>
-                <div><h2>{trialDays} дней бесплатно со всеми доступными функциями</h2><p>Настройте бизнес, подключите Telegram и принимайте заказы. Для пробного доступа карта не нужна.</p></div>
-                <span className="subscription-discount">Тарифы −50%</span>
-            </div>
-
             {error && <div className="subscription-error" role="alert"><p>{error}</p><button type="button" onClick={reload} disabled={busy}><RefreshCw size={15} aria-hidden="true" /> Обновить данные</button></div>}
             {notice && <div className="subscription-success" role="status">{notice}</div>}
 
@@ -240,46 +231,42 @@ export function SubscriptionBilling() {
 
             {subscription && <section className="subscription-trial-state" aria-live="polite">
                 <div className="subscription-state-heading"><CreditCard size={21} aria-hidden="true" /><h3>{subscription.state === "active" ? "Подписка активна" : subscription.state === "scheduled" ? "Подписка оплачена" : "Оплаченный период завершился"}</h3><span>{plans[subscription.plan].name}</span></div>
-                <dl><div><dt>Начало оплаченного периода</dt><dd>{subscriptionDate(subscription.periodStartsAt)}</dd></div><div><dt>Оплачено до</dt><dd>{subscriptionDate(subscription.periodEndsAt)}</dd></div><div><dt>Продление</dt><dd>По новому счёту, без автосписаний</dd></div></dl>
-                <p>{subscription.state === "scheduled" ? "Оплаченный период начнётся после текущего доступа. Бесплатная неделя сохраняется полностью." : subscription.state === "expired" ? "Для продолжения работы запросите новый счёт ниже. Сохранённые заявки можно просматривать." : "Все доступные функции открыты до конца оплаченного периода."}</p>
+                <dl><div><dt>Начало оплаченного периода</dt><dd>{subscriptionDate(subscription.periodStartsAt)}</dd></div><div><dt>Оплачено до</dt><dd>{subscriptionDate(subscription.periodEndsAt)}</dd></div><div><dt>Продление</dt><dd>Переводом на Kaspi</dd></div></dl>
+                <p>{subscription.state === "scheduled" ? "Оплаченный период начнётся после текущего доступа. Бесплатная неделя сохраняется полностью." : subscription.state === "expired" ? "Для продолжения работы оплатите подписку переводом. Сохранённые заявки можно просматривать." : "Все доступные функции открыты до конца оплаченного периода."}</p>
             </section>}
 
-            {trial && (trial.state === "trialing" || !subscription || subscription.state === "expired") ? <section className={`subscription-trial-state${trial.state === "expired" ? " subscription-trial-ended" : ""}`} aria-live="polite">
+            {trial && !subscription ? <section className={`subscription-trial-state subscription-trial-summary${trial.state === "expired" ? " subscription-trial-ended" : ""}`} aria-live="polite">
                 <div className="subscription-state-heading"><CalendarDays size={21} aria-hidden="true" /><h3>{trial.state === "trialing" ? "Пробный период активен" : "Пробная неделя завершилась"}</h3><span>{trial.state === "trialing" ? `Осталось: ${remainingDays(trial.daysRemaining)}` : "Оформите подписку"}</span></div>
-                <dl><div><dt>Начало</dt><dd>{subscriptionDate(trial.startedAt)}</dd></div><div><dt>Окончание</dt><dd>{subscriptionDate(trial.endsAt)}</dd></div><div><dt>Тариф для знакомства</dt><dd>{plans[trial.selectedPlan].name}</dd></div></dl>
-                <p>{trial.state === "trialing" ? "Все доступные функции открыты. Если оплатите сейчас, оплаченный период начнётся после бесплатной недели." : "Чтобы продолжить настройку бизнеса и работу бота, запросите и оплатите счёт Kaspi. Сохранённые заявки можно просматривать."}</p>
+                <p>{trial.state === "trialing" ? `До ${subscriptionDate(trial.endsAt)}. Оплаченный период начнётся после бесплатной недели.` : "Для продолжения работы оплатите подписку. Сохранённые заявки доступны."}</p>
             </section> : billing && !trial && !subscription ? <section className="subscription-trial-state"><div className="subscription-state-heading"><Gift size={21} aria-hidden="true" /><h3>Начните с бесплатной недели</h3></div><p>Один пробный период для вашего аккаунта. Оплата и данные карты не нужны.</p><button type="button" className="subscription-start" onClick={() => void startTrial(selectedPlan)} disabled={busy} style={{ marginTop: 18 }}>{startingPlan ? <><LoaderCircle className="subscription-spinner" size={17} aria-hidden="true" /> Открываем доступ…</> : `Начать ${trialDays} дней бесплатно`}</button></section> : null}
 
-            <div className="subscription-plans">
-                {(["starter", "business"] as const).map((key) => <section className={`subscription-plan${displayedPlan === key ? " subscription-plan-featured" : ""}`} key={key}>
-                    <div className="subscription-plan-title"><h3>{plans[key].name}</h3>{displayedPlan === key && <span>Выбран</span>}</div>
-                    <p className="subscription-plan-caption">{key === "starter" ? "Для одного бизнеса" : "Для растущего бизнеса"}</p>
-                    <div className="subscription-price"><strong>{subscriptionMoney(plans[key].monthlyPriceKzt)}</strong><span>/ месяц</span></div>
-                    <p className="subscription-price-note">Цена снижена на 50%. При оплате за год — ещё −20%.</p>
-                    <ul>{availableFeatures.map((feature) => <li key={feature}><Check size={16} aria-hidden="true" /><span>{feature}</span></li>)}</ul>
-                    <button className="subscription-start" type="button" aria-pressed={displayedPlan === key} disabled={busy || !!openPayment} onClick={() => setSelectedPlan(key)}>{displayedPlan === key ? `Выбран ${plans[key].name}` : `Выбрать ${plans[key].name}`}</button>
-                </section>)}
+            <div className="subscription-plan-switch" role="group" aria-label="Тариф подписки">
+                {(["starter", "business"] as const).map((key) => <button type="button" key={key} aria-label={displayedPlan === key ? `Выбран ${plans[key].name}` : `Выбрать ${plans[key].name}`} aria-pressed={displayedPlan === key} disabled={busy || !!openPayment} onClick={() => setSelectedPlan(key)}><strong>{plans[key].name}</strong><span>{subscriptionMoney(plans[key].monthlyPriceKzt)} / мес.</span><small>{displayedPlan === key ? `Выбран ${plans[key].name}` : `Выбрать ${plans[key].name}`}</small></button>)}
             </div>
+            {!openPayment && <label className="subscription-field subscription-period">Период оплаты<select value={cycle} onChange={(event) => setCycle(event.target.value as BillingCycle)} disabled={busy}><option value="monthly">1 месяц</option><option value="annual">12 месяцев · скидка 20%</option></select></label>}
+
+            <section className="subscription-transfer">
+                <h3>Перевод на Kaspi</h3>
+                <div className="subscription-transfer-details"><div><span>Номер получателя</span><strong>{kaspiTransferPhoneLabel}</strong><button type="button" className="subscription-secondary" onClick={() => void copyPhone()}>Скопировать номер</button></div><div><span>Сумма к переводу</span><strong>{subscriptionMoney(openPayment ? payment.amount_kzt : amount)}</strong><small>{plans[displayedPlan].name} · {(openPayment ? payment.billing_cycle : cycle) === "annual" ? "12 месяцев" : "1 месяц"}</small></div></div>
+                <p className="subscription-request-note">Переведите точную сумму в Kaspi.kz по номеру телефона. После перевода сообщите об оплате ниже. Владелец проверит поступление и вручную активирует подписку.</p>
+            </section>
 
             {payment && <section className="subscription-request" aria-live="polite">
-                <div className="subscription-request-top"><div><h4>Счёт № {payment.id.slice(0, 8).toUpperCase()}</h4><p>{plans[payment.plan].name} · {payment.billing_cycle === "annual" ? "12 месяцев" : "1 месяц"} · {subscriptionMoney(payment.amount_kzt)}</p></div><span className="subscription-request-badge" data-status={payment.status}>{paymentLabels[payment.status]}</span></div>
-                <div className="subscription-request-details"><span>Номер Kaspi: <strong>{payment.kaspi_phone}</strong></span><span>Запрос: <strong>{subscriptionDate(payment.created_at)}</strong></span></div>
-                <p className="subscription-request-note">{payment.status === "requested" ? "Владелец FloralAI выставит счёт на этот номер. Дождитесь сообщения в приложении Kaspi.kz → Сообщения."
-                    : payment.status === "invoice_sent" ? `Откройте Kaspi.kz → Сообщения и оплатите счёт на ${subscriptionMoney(payment.amount_kzt)}. После оплаты сообщите об этом кнопкой ниже.`
-                        : payment.status === "verification_requested" ? "Владелец FloralAI проверяет поступление денег. Нажатие «Я оплатил» само по себе не подтверждает платёж."
+                <div className="subscription-request-top"><div><h4>Заявка № {payment.id.slice(0, 8).toUpperCase()}</h4><p>{plans[payment.plan].name} · {payment.billing_cycle === "annual" ? "12 месяцев" : "1 месяц"} · {subscriptionMoney(payment.amount_kzt)}</p></div><span className="subscription-request-badge" data-status={payment.status}>{paymentLabels[payment.status]}</span></div>
+                <div className="subscription-request-details"><span>Номер отправителя: <strong>{payment.kaspi_phone}</strong></span><span>Заявка: <strong>{subscriptionDate(payment.created_at)}</strong></span></div>
+                <p className="subscription-request-note">{payment.status === "requested" || payment.status === "invoice_sent" ? "Оплатите подписку переводом по номеру выше. Затем нажмите «Я перевёл»."
+                        : payment.status === "verification_requested" ? "Владелец FloralAI проверяет поступление денег. Повторный перевод не нужен."
                             : payment.status === "approved" ? "Поступление денег подтверждено. Даты оплаченного периода указаны выше."
-                                : payment.rejection_reason || "Счёт отклонён. Вы можете отправить новый запрос ниже."}</p>
-                {payment.status === "invoice_sent" && <div className="subscription-request-actions"><button type="button" className="subscription-start" onClick={() => void paymentAction("mark_paid")} disabled={busy}>{paymentBusy === "mark_paid" ? <><LoaderCircle className="subscription-spinner" size={17} aria-hidden="true" /> Отправляем…</> : "Я оплатил — отправить на проверку"}</button></div>}
+                                : payment.rejection_reason || "Платёж не подтверждён. Проверьте перевод и отправьте новую заявку."}</p>
+                {(payment.status === "requested" || payment.status === "invoice_sent") && <div className="subscription-request-actions"><button type="button" className="subscription-start" onClick={() => void paymentAction("mark_paid")} disabled={busy}>{paymentBusy === "mark_paid" ? <><LoaderCircle className="subscription-spinner" size={17} aria-hidden="true" /> Отправляем…</> : "Я перевёл — отправить на проверку"}</button></div>}
             </section>}
 
             {!openPayment && <section className="subscription-invoice-panel">
-                <div className="subscription-section-heading"><div><h3>Оплатить подписку через Kaspi</h3><p>Счёт выставляется вручную на ваш номер Kaspi. Данные карты и автосписания не используются.</p></div><CreditCard size={23} aria-hidden="true" /></div>
-                <ol className="subscription-workflow"><li>Отправьте запрос на счёт.</li><li>Оплатите счёт в приложении Kaspi.kz.</li><li>Сообщите об оплате и дождитесь проверки.</li></ol>
-                <form className="subscription-manual-form" onSubmit={requestInvoice}>
-                    <div className="subscription-form-fields"><label className="subscription-field">Период оплаты<select value={cycle} onChange={(event) => setCycle(event.target.value as BillingCycle)} disabled={busy}><option value="monthly">1 месяц</option><option value="annual">12 месяцев · скидка 20%</option></select></label><label className="subscription-field">Номер телефона Kaspi<input type="tel" inputMode="tel" autoComplete="tel" placeholder="+7 777 123 45 67" value={phone} onChange={(event) => setPhone(event.target.value)} maxLength={25} required disabled={busy} /><small>На этот номер придёт счёт в приложении Kaspi.kz.</small></label></div>
-                    <div className="subscription-total"><span>{plans[selectedPlan].name} · {cycle === "annual" ? "12 месяцев" : "1 месяц"}</span><strong>{subscriptionMoney(amount)}</strong></div>
-                    <button type="submit" className="subscription-start" disabled={busy || !billing || !billing.paymentsAvailable}>{paymentBusy === "request" ? <><LoaderCircle className="subscription-spinner" size={17} aria-hidden="true" /> Отправляем запрос…</> : "Запросить счёт Kaspi"}</button>
-                    <p className="subscription-request-note">Отправка запроса не списывает деньги. Подписка активируется только после подтверждения оплаты владельцем FloralAI.</p>
+                <div className="subscription-section-heading"><h3>Сообщить о переводе</h3><CreditCard size={23} aria-hidden="true" /></div>
+                <form className="subscription-manual-form" onSubmit={reportTransfer}>
+                    <label className="subscription-field">Ваш номер Kaspi<input type="tel" inputMode="tel" autoComplete="tel" placeholder="+7 777 123 45 67" value={phone} onChange={(event) => setPhone(event.target.value)} maxLength={25} required disabled={busy} /><small>Номер, с которого сделали перевод, для проверки поступления.</small></label>
+                    <button type="submit" className="subscription-start" disabled={busy || !billing || !billing.paymentsAvailable}>{paymentBusy === "request" ? <><LoaderCircle className="subscription-spinner" size={17} aria-hidden="true" /> Отправляем…</> : "Я перевёл — отправить на проверку"}</button>
+                    <p className="subscription-request-note">Нажмите после перевода. Доступ продлевается после проверки поступления владельцем.</p>
                 </form>
             </section>}
 

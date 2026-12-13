@@ -36,7 +36,7 @@ function mount() {
     const require = loaded.require.bind(loaded);
     loaded.require = (specifier) => {
         if (specifier === "react") return react;
-        if (specifier === "lucide-react") return new Proxy({}, { get: () => () => null });
+        if (specifier === "@tabler/icons-react") return new Proxy({}, { get: () => () => null });
         if (specifier === "next/link") return () => null;
         if (specifier === "@/components/language-provider") return { useLanguage: () => ({ locale: "ru" }) };
         if (dependencies[specifier]) return dependencies[specifier];

@@ -57,7 +57,7 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
             return NextResponse.json({ error: "Укажите причину отказа длиной до 500 символов." }, { status: 400, headers: noStore });
         }
         reason = body.reason.trim();
-    } else if ((body.action !== "mark_sent" && body.action !== "mark_paid") || fields.length !== 1) {
+    } else if (body.action !== "mark_paid" || fields.length !== 1) {
         return NextResponse.json({ error: "Недопустимое действие с оплатой." }, { status: 400, headers: noStore });
     }
     if (body.action !== "mark_paid") {

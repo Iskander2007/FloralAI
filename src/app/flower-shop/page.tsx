@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, Flower2, RotateCcw, Send, Sparkles } from "lucide-react";
+import { IconArrowLeft as ArrowLeft, IconArrowRight as ArrowRight, IconFlower as Flower2, IconRotateClockwise2 as RotateCcw, IconSend2 as Send, IconLeaf as Sparkles } from "@tabler/icons-react";
 import Link from "next/link";
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/components/language-provider";

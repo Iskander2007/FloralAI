@@ -19,7 +19,7 @@ const { GET, POST } = await loadRoute("./route.ts");
 const { PATCH } = await loadRoute("./[id]/route.ts");
 const owner = "10000000-0000-4000-8000-000000000001";
 const paymentId = "20000000-0000-4000-8000-000000000001";
-const payment = { id: paymentId, owner_id: owner, plan: "starter", billing_cycle: "monthly", amount_kzt: 9950, status: "requested" };
+const payment = { id: paymentId, owner_id: owner, plan: "starter", billing_cycle: "monthly", amount_kzt: 9950, status: "verification_requested" };
 
 function context({ user = { id: owner }, operator = false, operation = () => ({ data: payment, error: null }), rows = [] } = {}) {
     const state = { authCalls: 0, queries: [], calls: [] };
@@ -83,7 +83,7 @@ test("requesting Kaspi payment normalizes the phone and lets the database choose
         const response = await POST(request({ plan: "starter", cycle: "monthly", phone }, { origin: "https://floral.example" }));
         assert.equal(response.status, 200);
         assert.equal(response.headers.get("cache-control"), "private, no-store");
-        assert.equal((await response.json()).payment.status, "requested");
+        assert.equal((await response.json()).payment.status, "verification_requested");
     }
     assert.deepEqual(state.calls, Array.from({ length: 3 }, () => ({ name: "request_subscription_payment", args: {
         requested_plan: "starter", requested_cycle: "monthly", customer_phone: "+77001234567",
@@ -105,7 +105,7 @@ test("clients cannot forge payment price, owner, activation or unknown plans and
 test("payment management is denied by the database operator check despite client editable metadata", async () => {
     const state = context({ user: { id: owner, email: "oxoiska@gmail.com", user_metadata: { role: "admin", is_subscription_operator: true } } });
     assert.equal((await GET(new Request("https://floral.example/api/billing/payments"))).status, 403);
-    for (const body of [{ action: "mark_sent" }, { action: "approve", amount: 9950, reference: "KASPI-123" }, { action: "reject", reason: "Нет оплаты" }]) {
+    for (const body of [{ action: "approve", amount: 9950, reference: "KASPI-123" }, { action: "reject", reason: "Нет оплаты" }]) {
         assert.equal((await patch(body)).status, 403);
     }
     assert.equal(state.queries.length, 0);
@@ -154,7 +154,7 @@ test("operator approval sends actual received amount and bank reference to the a
 
 test("payment changes reject forged fields, invalid amounts and missing verification details", async () => {
     const state = context({ operator: true });
-    for (const body of [null, [], {}, { action: "approved" }, { action: "mark_paid", status: "approved" },
+    for (const body of [null, [], {}, { action: "approved" }, { action: "mark_sent" }, { action: "request_resend" }, { action: "mark_paid", status: "approved" },
         { action: "mark_sent", owner_id: owner }, { action: "approve" }, { action: "approve", amount: "9950", reference: "x" },
         { action: "approve", amount: 1.5, reference: "x" }, { action: "approve", amount: 0, reference: "x" },
         { action: "approve", amount: 9950, reference: " " }, { action: "approve", amount: 9950, reference: "x", period_end: "2099-01-01" },

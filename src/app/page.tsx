@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Menu, Minus, Plus, Send, X } from "lucide-react";
+import { IconMenu2 as Menu, IconMinus as Minus, IconPlus as Plus, IconSend2 as Send, IconX as X } from "@tabler/icons-react";
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { AppearanceControls } from "@/components/appearance-controls";
 import { useLanguage } from "@/components/language-provider";
