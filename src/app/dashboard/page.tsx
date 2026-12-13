@@ -7,6 +7,7 @@ import { FormEvent, useState, useSyncExternalStore } from "react";
 import { useLanguage } from "@/components/language-provider";
 import { AppearanceControls } from "@/components/appearance-controls";
 import { FloralMark } from "@/components/floral-mark";
+import { BootstrapIcon } from "@/components/bootstrap-icon";
 import {
     clearWorkspace,
     DemoWorkspace,
@@ -27,6 +28,7 @@ import { emptySalesState, type SalesState } from "@/lib/sales-assistant";
 import type { ChatTurn } from "@/lib/ai";
 import "../floral-theme.css";
 import "../business-tools.css";
+import "./overview.css";
 
 type View =
     | "overview"
@@ -344,7 +346,7 @@ export default function DashboardPage() {
                         <div>
                             <span>Тариф и оплата</span>
                         </div>
-                        <small>Пробная неделя и счета Kaspi</small>
+                        <small>Подписка и перевод на Kaspi</small>
                         <Link
                             href="/dashboard?view=billing"
                             onClick={() => selectView("billing")}
@@ -453,97 +455,68 @@ export default function DashboardPage() {
                                     <div className="dashboard-page-heading">
                                         <div>
                                             <div className="eyebrow">{t("WORKSPACE OVERVIEW")}</div>
-                                            <h1>
-                                                {t("Good morning")}
-                                                <span>, {workspace.email.split("@")[0]}.</span>
-                                            </h1>
-                                            <p>
-                                                {t("Here's what's happening with")} {business.name}{" "}
-                                                {t("today.")}
-                                            </p>
+                                            <h1>{business.name}</h1>
+                                            <p>{t("Catalogue, enquiries and shop settings.")}</p>
                                         </div>
-                                        <button
-                                            type="button"
-                                            className="button button-blue"
-                                            onClick={() => selectView("assistant")}
-                                        >
-                                            <Sparkles size={15} /> {t("Test your AI")}
-                                        </button>
                                     </div>
-                                    <div className="assistant-status">
-                                        <div className="status-left">
-                                            <span className="status-icon">
-                                                <Bot size={17} />
-                                            </span>
-                                            <div>
-                                                <b>{business.name} {t("assistant")}</b>
-                                                <span>
-                                                    <i className="status-dot" /> Готов к проверке · Telegram в разделе «Каналы»
-                                                </span>
-                                            </div>
+                                    <section className="workspace-assistant" aria-label={t("Test assistant")}>
+                                        <BootstrapIcon name="chat-square-text" size={24} />
+                                        <div className="workspace-assistant-copy">
+                                            <h2>{business.name} {t("assistant")}</h2>
+                                            <p>{t("Test replies before connecting Telegram.")}</p>
                                         </div>
-                                        <div className="status-actions">
+                                        <div className="workspace-assistant-actions">
                                             <button
                                                 type="button"
                                                 onClick={() => selectView("assistant")}
                                             >
-                                                {t("Test assistant")} <ArrowRight size={14} />
+                                                {t("Test assistant")}
                                             </button>
                                             <button
                                                 type="button"
                                                 onClick={() => selectView("settings")}
                                                 aria-label={t("Assistant settings")}
                                             >
-                                                <Settings size={15} />
+                                                <BootstrapIcon name="sliders2" size={19} />
                                             </button>
                                         </div>
-                                    </div>
-                                    <div className="dashboard-two-col">
-                                        <section className="dashboard-panel">
-                                            <div className="panel-heading">
-                                                <div>
-                                                    <h2>{t("Quick actions")}</h2>
-                                                    <p>{t("Keep building your assistant")}</p>
-                                                </div>
-                                            </div>
-                                            <div className="quick-actions">
-                                                {[
-                                                    {
-                                                        icon: BookOpen,
-                                                        label: "Add business knowledge",
-                                                        view: "knowledge" as View,
-                                                    },
-                                                    {
-                                                        icon: Bot,
-                                                        label: "Test your assistant",
-                                                        view: "assistant" as View,
-                                                    },
-                                                    {
-                                                        icon: Globe2,
-                                                        label: "Connect a channel",
-                                                        view: "integrations" as View,
-                                                    },
-                                                    {
-                                                        icon: Settings,
-                                                        label: "Settings",
-                                                        view: "settings" as View,
-                                                    },
-                                                ].map(({ icon: Icon, label, view: target }) => (
-                                                    <button
-                                                        type="button"
-                                                        key={label}
-                                                        onClick={() => selectView(target)}
-                                                    >
-                                                        <span>
-                                                            <Icon size={15} />
-                                                        </span>
-                                                        {t(label)}
-                                                        <ArrowRight size={13} />
-                                                    </button>
-                                                ))}
-                                            </div>
-                                        </section>
-                                    </div>
+                                    </section>
+                                    <section className="workspace-shortcuts" aria-labelledby="workspace-shortcuts-heading">
+                                        <h2 id="workspace-shortcuts-heading">{t("Quick actions")}</h2>
+                                        <div className="workspace-action-list">
+                                            {[
+                                                {
+                                                    icon: "journal-text" as const,
+                                                    label: "Add business knowledge",
+                                                    view: "knowledge" as View,
+                                                },
+                                                {
+                                                    icon: "chat-square-text" as const,
+                                                    label: "Test your assistant",
+                                                    view: "assistant" as View,
+                                                },
+                                                {
+                                                    icon: "plug" as const,
+                                                    label: "Connect a channel",
+                                                    view: "integrations" as View,
+                                                },
+                                                {
+                                                    icon: "sliders2" as const,
+                                                    label: "Settings",
+                                                    view: "settings" as View,
+                                                },
+                                            ].map(({ icon, label, view: target }) => (
+                                                <button
+                                                    type="button"
+                                                    key={label}
+                                                    onClick={() => selectView(target)}
+                                                >
+                                                    <BootstrapIcon name={icon} size={20} />
+                                                    <span>{t(label)}</span>
+                                                </button>
+                                            ))}
+                                        </div>
+                                    </section>
                                 </>
                             )}
 

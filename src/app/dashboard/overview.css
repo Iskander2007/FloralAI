@@ -1,0 +1,25 @@
+.workspace-assistant { display: flex; align-items: center; gap: 18px; margin-block: 8px 36px; padding-block: 22px; border-block: 1px solid var(--theme-line); }
+.workspace-assistant > svg { color: var(--theme-secondary); }
+.workspace-assistant-copy { min-width: 0; flex: 1; }
+.workspace-assistant h2 { margin: 0; font-size: 16px; line-height: 1.5; font-weight: 550; }
+.workspace-assistant p { margin: 4px 0 0; font-size: 14px; line-height: 1.6; color: var(--theme-secondary); }
+.workspace-assistant-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.workspace-assistant-actions button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 14px; border: 1px solid var(--theme-line-strong); border-radius: 4px; background: var(--theme-panel); color: var(--theme-text); font: inherit; font-size: 14px; cursor: pointer; }
+.workspace-assistant-actions button:last-child { width: 44px; padding: 10px; border-color: transparent; }
+.workspace-shortcuts { max-width: 780px; }
+.workspace-shortcuts h2 { margin: 0 0 16px; font-size: 18px; line-height: 1.5; font-weight: 550; }
+.workspace-action-list { display: grid; }
+.workspace-action-list button { display: flex; align-items: center; gap: 16px; min-height: 60px; padding: 16px 4px; border: 0; border-bottom: 1px solid var(--theme-line); background: transparent; color: var(--theme-text); font: inherit; font-size: 15px; line-height: 1.5; text-align: left; cursor: pointer; }
+.workspace-action-list button:first-child { border-top: 1px solid var(--theme-line); }
+.workspace-action-list svg { color: var(--theme-secondary); }
+.workspace-action-list span { min-width: 0; }
+.workspace-action-list button:hover { background: var(--theme-inset); color: var(--theme-accent); }
+.workspace-action-list button:hover svg { color: var(--theme-accent); }
+.workspace-assistant-actions button:focus-visible, .workspace-action-list button:focus-visible { outline: 2px solid var(--theme-accent); outline-offset: 3px; }
+@media (max-width: 600px) {
+    .workspace-assistant { align-items: flex-start; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .workspace-assistant > svg { margin-top: 3px; }
+    .workspace-assistant-copy { flex-basis: calc(100% - 40px); }
+    .workspace-assistant-actions { margin-left: 36px; flex-wrap: wrap; }
+    .workspace-action-list button { padding-block: 18px; }
+}

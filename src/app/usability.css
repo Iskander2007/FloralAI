@@ -81,3 +81,5 @@ svg { flex-shrink: 0; }
     :root .dashboard-topbar .preview-pill { display: none; }
 }
 :root .tabler-icon { stroke-width: 1.6; }
+:root body .brand-mark { width: 28px; height: 28px; background: transparent; border: 0; border-radius: 0; color: var(--theme-accent); }
+:root body .brand-mark > svg { width: 26px; height: 26px; }

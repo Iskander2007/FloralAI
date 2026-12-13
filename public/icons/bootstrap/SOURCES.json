@@ -1,0 +1,14 @@
+{
+  "collection": "Bootstrap Icons",
+  "version": "1.13.2",
+  "author": "The Bootstrap Authors",
+  "license": "MIT",
+  "licenseFile": "LICENSE.txt",
+  "icons": {
+    "leaf": "https://raw.githubusercontent.com/twbs/icons/v1.13.2/icons/leaf.svg",
+    "chat-square-text": "https://raw.githubusercontent.com/twbs/icons/v1.13.2/icons/chat-square-text.svg",
+    "journal-text": "https://raw.githubusercontent.com/twbs/icons/v1.13.2/icons/journal-text.svg",
+    "plug": "https://raw.githubusercontent.com/twbs/icons/v1.13.2/icons/plug.svg",
+    "sliders2": "https://raw.githubusercontent.com/twbs/icons/v1.13.2/icons/sliders2.svg"
+  }
+}

@@ -9,6 +9,8 @@ export const localeNames: Record<Locale, string> = {
 };
 
 const translations: Record<string, Partial<Record<Locale, string>>> = {
+    "Test replies before connecting Telegram.": { ru: "Проверьте ответы перед подключением Telegram.", kk: "Telegram-ды қоспас бұрын жауаптарды тексеріңіз." },
+    "Catalogue, enquiries and shop settings.": { ru: "Каталог, заявки и настройки магазина.", kk: "Дүкен каталогы, өтінімдері және баптаулары." },
     "Try selecting a bouquet and reviewing delivery details with sample contacts. This demo does not send an order to a shop.": { ru: "Выберите букет и проверьте детали доставки с примерными контактами. Демо не отправляет заявку магазину.", kk: "Гүл шоғын таңдап, үлгі байланыс мәліметтерімен жеткізуді тексеріңіз. Демо дүкенге өтінім жібермейді." },
     "Sample flow. Real enquiries are placed with your shop's Telegram assistant.": { ru: "Пример сценария. Настоящие заявки оформляются у Telegram-помощника вашего магазина.", kk: "Сценарий мысалы. Нақты өтінімдер дүкеніңіздің Telegram көмекшісінде жасалады." },
     "FloralAI — Telegram assistant for flower shops": { ru: "FloralAI — Telegram-помощник для цветочного магазина", kk: "FloralAI — гүл дүкенінің Telegram көмекшісі" },
